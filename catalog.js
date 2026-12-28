@@ -277,7 +277,8 @@ function search(which){
  }
 }
 let readerFont=get('readerFont','book'),readerSpacing=get('readerSpacing','normal'),readerTheme=get('readerTheme','light');
-function applyReader(){root.dataset.readerFont=readerFont;root.dataset.readerSpacing=readerSpacing;root.dataset.readerTheme=readerTheme}
+let siteTheme=get('siteTheme','light');
+function applyReader(){root.dataset.siteTheme=siteTheme;root.dataset.readerFont=readerFont;root.dataset.readerSpacing=readerSpacing;root.dataset.readerTheme=readerTheme}
 applyReader();
 function readerOptions(){return '<div class="reader-options">'+[['font/book',tr('Книжный','Book')],['font/serif',tr('С засечками','Serif')],['font/sans',tr('Без засечек','Sans')],['spacing/compact',tr('Плотный','Compact')],['spacing/normal',tr('Обычный','Normal')],['spacing/wide',tr('Свободный','Wide')],['paper/light',tr('Светлая','Light')],['paper/sepia',tr('Сепия','Sepia')],['paper/dark',tr('Тёмная','Dark')]].map(([a,t])=>btn(a,t,t,'reader-choice','aria-pressed="'+[readerFont,readerSpacing,readerTheme].includes(a.split('/')[1])+'"')).join('')+'</div>'}
 function settings(){
@@ -306,7 +307,7 @@ function action(s){
   case 'size':resizeText(+k);break;
   case 'font':readerFont=k;set('readerFont',k);applyReader();settings();break;
   case 'spacing':readerSpacing=k;set('readerSpacing',k);applyReader();settings();break;
-  case 'togglePaper':readerTheme=readerTheme==='dark'?'light':'dark';set('readerTheme',readerTheme);applyReader();break;
+  case 'togglePaper':siteTheme=siteTheme==='dark'?'light':'dark';set('siteTheme',siteTheme);applyReader();break;
   case 'paper':readerTheme=k;set('readerTheme',k);applyReader();settings();break;
   case 'search':case 'marks':search(a);break;
   case 'mark':{
