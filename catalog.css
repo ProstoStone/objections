@@ -418,3 +418,21 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  .topline>.all-projects,.topline>.lang{margin:0;padding:0;min-width:0;width:auto}
  .topline>.lang{height:36px}
 }
+
+/* Tabs must sit flush on the notebook edge, including narrow screens. */
+.topline{align-items:flex-end}
+@media(max-width:760px){
+ .topline{gap:3px}
+ #tabs{flex:1 1 auto;min-width:0}
+ #tabs .tab{flex:1 1 auto;min-width:0;padding-inline:clamp(3px,1.1vw,8px);gap:clamp(2px,.8vw,5px)}
+ .topline>.all-projects{flex:0 0 auto;align-self:center;margin:0;font-size:10px;max-width:none;white-space:nowrap}
+ .topline>.lang{align-self:center;min-width:22px;margin:0}
+}
+@media(max-width:480px){
+ .topline>.all-projects{font-size:0}
+ .topline>.all-projects::after{content:"Проекты";font-size:9px}
+ html[lang=en] .topline>.all-projects::after{content:"Projects"}
+ #tabs .tab{font-size:clamp(9px,2.9vw,12px)}
+ #tabs .tab small{font-size:clamp(8px,2.3vw,10px)}
+}
+@media(min-width:761px){.topline>#nameplate,.topline>.all-projects,.topline>.lang{align-self:center}}
