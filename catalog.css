@@ -383,3 +383,10 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 #nameplate,.topline>.lang{height:36px;margin-bottom:0;line-height:1;align-items:center;justify-content:center}
 #nameplate{letter-spacing:0}
 @media(max-width:760px){.topline>.lang{height:33px}}
+
+/* Subtle full-sheet tint between the opening divider and article navigation. */
+@media screen{
+ .reading .qhead{background:color-mix(in srgb,var(--tab) 13%,var(--paper));box-shadow:calc(-1 * var(--pad)) 0 0 color-mix(in srgb,var(--tab) 13%,var(--paper)),var(--pad) 0 0 color-mix(in srgb,var(--tab) 13%,var(--paper))}
+ :root[data-reader-theme=dark] .reading .qhead{background:color-mix(in srgb,var(--tab) 8%,var(--paper));box-shadow:calc(-1 * var(--pad)) 0 0 color-mix(in srgb,var(--tab) 8%,var(--paper)),var(--pad) 0 0 color-mix(in srgb,var(--tab) 8%,var(--paper))}
+ .reading .quick{margin-top:0}
+}
