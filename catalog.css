@@ -352,3 +352,21 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 :root[data-reader-theme=dark] .qhead .code,:root[data-reader-theme=dark] .subtab,:root[data-reader-theme=dark] .groupLabel{color:var(--muted)}
 @media(max-width:760px){#tools .icons{gap:4px}#tools .reader-symbol{width:24px;min-width:24px}#tools.hasOpen .pinClose{font-size:0;padding-left:6px}#tools .ico:not(.reader-symbol){width:30px}}
 @media print{.prose{color:#222!important}}
+
+/* Site chrome and paper are independent preferences. */
+:root[data-site-theme=dark]{color-scheme:dark}
+:root[data-site-theme=dark] body{background:#17191c;color:#dedbd4}
+:root[data-site-theme=dark] #jacket:before{background:radial-gradient(ellipse at 42% 23%,#35312d,#17191c 75%)}
+:root[data-site-theme=dark] .topline{color:#dedbd4}
+:root[data-site-theme=dark] #nameplate,:root[data-site-theme=dark] .topline>.lang{color:#dedbd4}
+:root[data-site-theme=dark] #jacket>.lang{background:#292b2e;color:#dedbd4;border-color:#494949}
+:root[data-site-theme=dark] .tab{--dye:#36383b;color:#d4d0c8;box-shadow:none}
+:root[data-site-theme=dark] .tab small{color:#c3bfb7}
+:root[data-site-theme=dark] .tab[aria-pressed=true]{background:#494640;color:#fff}
+:root[data-site-theme=dark] .sheet{box-shadow:0 3px 0 -1px #343434,0 6px 0 -2px #252525,0 10px 24px #0005;border-color:#494949}
+:root[data-site-theme=dark] .bar,:root[data-site-theme=dark] #tools{background:#292b2e;color:#dedbd4;border-color:#494949}
+:root[data-site-theme=dark] .bar .subtab,:root[data-site-theme=dark] .bar .subtab small,:root[data-site-theme=dark] #tools .ico{color:#d0cdc7}
+:root[data-site-theme=dark] .bar .subtab[aria-pressed=true]{color:#fff}
+:root[data-site-theme=dark] dialog{background:#292b2e;color:#dedbd4;border-color:#494949;--ink:#eee;--muted:#bcb9b3;--link:#b4cfe0;--line:#494949}
+:root[data-site-theme=dark][data-reader-theme=light] .sheet{color-scheme:light}
+:root[data-site-theme=dark][data-reader-theme=sepia] .sheet{color-scheme:light}
