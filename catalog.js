@@ -134,7 +134,7 @@ function title(){
 function snapshot(){return {s:sec,id:opened,y:flow.scrollTop,back:savedY}}
 function record(replace){
  const hash=onCover?'#cover':'#list/'+(opened?'cr-'+opened:'section-'+letter(sec));
- try{history[replace?'replaceState':'pushState'](snapshot(),'',hash)}catch{}
+ try{history[replace?'replaceState':'pushState'](snapshot(),'',hash);if(!replace)window.dispatchEvent(new Event('mf-catalog-step'))}catch{}
  title()
 }
 function rerender(s,id=null,pos=null){
@@ -354,4 +354,4 @@ document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjus
 
 
 // Shared contextual return, loaded after initial notebook routing.
-{const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228';document.head.append(script);}
+{const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228-3';document.head.append(script);}
