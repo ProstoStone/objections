@@ -444,3 +444,6 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  #tabs .tab::after{content:"";position:absolute;top:calc(100% - 1px);left:-1px;right:-1px;height:13px;background:var(--dye);pointer-events:none}
  .sheet{z-index:1}
 }
+
+.fullscreen-control{display:none!important}
+@media (orientation:landscape) and (max-height:650px){.fullscreen-control:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center}.fullscreen-control[aria-pressed=true] svg{transform:rotate(180deg)}}
