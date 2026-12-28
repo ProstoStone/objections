@@ -360,9 +360,6 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 :root[data-site-theme=dark] .topline{color:#dedbd4}
 :root[data-site-theme=dark] #nameplate,:root[data-site-theme=dark] .topline>.lang{color:#dedbd4}
 :root[data-site-theme=dark] #jacket>.lang{background:#292b2e;color:#dedbd4;border-color:#494949}
-:root[data-site-theme=dark] .tab{--dye:#36383b;color:#d4d0c8;box-shadow:none}
-:root[data-site-theme=dark] .tab small{color:#c3bfb7}
-:root[data-site-theme=dark] .tab[aria-pressed=true]{background:#494640;color:#fff}
 :root[data-site-theme=dark] .sheet{box-shadow:0 3px 0 -1px #343434,0 6px 0 -2px #252525,0 10px 24px #0005;border-color:#494949}
 :root[data-site-theme=dark] .bar,:root[data-site-theme=dark] #tools{background:#292b2e;color:#dedbd4;border-color:#494949}
 :root[data-site-theme=dark] .bar .subtab,:root[data-site-theme=dark] .bar .subtab small,:root[data-site-theme=dark] #tools .ico{color:#d0cdc7}
