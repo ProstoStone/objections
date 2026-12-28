@@ -370,3 +370,14 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 :root[data-site-theme=dark] dialog{background:#292b2e;color:#dedbd4;border-color:#494949;--ink:#eee;--muted:#bcb9b3;--link:#b4cfe0;--line:#494949}
 :root[data-site-theme=dark][data-reader-theme=light] .sheet{color-scheme:light}
 :root[data-site-theme=dark][data-reader-theme=sepia] .sheet{color-scheme:light}
+
+/* Quiet, compact notebook controls. */
+#nameplate{font-family:var(--sans);font-weight:700;font-size:14px;color:#777b7b}
+#nameplate svg{display:none}
+#tools .ico,#tools .reader-symbol,#tools .pinClose,#tools .shut{color:#777b7b}
+#tools .reader-symbol{font-size:16px;width:22px;min-width:22px}
+#tools .ico svg{width:15px;height:15px;stroke-width:1.45}
+#tools .pinClose{font-size:12px}
+.topline>.lang{font-size:10px;color:#777b7b}
+:root[data-site-theme=dark] #nameplate,:root[data-site-theme=dark] .topline>.lang,:root[data-site-theme=dark] #tools .ico,:root[data-site-theme=dark] #tools .pinClose,:root[data-site-theme=dark] #tools .shut{color:#aaa9a5}
+#tools button:hover,#nameplate:hover{color:var(--link)}
