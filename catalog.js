@@ -191,7 +191,7 @@ function finishCover(){
  root.dataset.cover=onCover?'yes':'no';
  app.inert=onCover;cover.inert=!onCover;
  if(onCover){
-  $('#openText').textContent=opened||flow.scrollTop>24?tr('Продолжить чтение','Resume reading'):tr('Открыть блокнот','Open notebook');
+  $('#uncover').setAttribute('aria-label',opened||flow.scrollTop>24?tr('Продолжить чтение','Resume reading'):tr('Открыть блокнот','Open notebook'));
   $('#uncover').focus({preventScroll:true})
  }else{
   refresh();flow.focus({preventScroll:true})
