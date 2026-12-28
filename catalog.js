@@ -307,7 +307,7 @@ function action(s){
   case 'size':resizeText(+k);break;
   case 'font':readerFont=k;set('readerFont',k);applyReader();settings();break;
   case 'spacing':readerSpacing=k;set('readerSpacing',k);applyReader();settings();break;
-  case 'togglePaper':siteTheme=siteTheme==='dark'?'light':'dark';set('siteTheme',siteTheme);applyReader();break;
+  case 'togglePaper':siteTheme=siteTheme==='dark'?'light':'dark';readerTheme=siteTheme;set('siteTheme',siteTheme);set('readerTheme',readerTheme);applyReader();break;
   case 'paper':readerTheme=k;set('readerTheme',k);applyReader();settings();break;
   case 'search':case 'marks':search(a);break;
   case 'mark':{
@@ -338,7 +338,10 @@ document.addEventListener('keydown',e=>{
 });
 flow.addEventListener('scroll',refresh,{passive:true});
 history.scrollRestoration='manual';
-root.style.setProperty('--ratio',size/18);configureTools();
+root.style.setProperty('--ratio',size/18);$('#nameplate').textContent=tr('Каталог Критики','Catalog of Criticism');
+$('#nameplate').style.setProperty('font-family','var(--sans)','important');
+$('#nameplate').style.setProperty('font-weight','700','important');
+configureTools();
 window.addEventListener('popstate',boot);window.addEventListener('resize',refresh);
 boot();
 $('#corpus').remove();
