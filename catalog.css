@@ -436,3 +436,11 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  #tabs .tab small{font-size:clamp(8px,2.3vw,10px)}
 }
 @media(min-width:761px){.topline>#nameplate,.topline>.all-projects,.topline>.lang{align-self:center}}
+
+/* Extend the tabs behind the rounded paper edge without moving their labels. */
+@media screen{
+ #tabs{z-index:0}
+ #tabs .tab{position:relative}
+ #tabs .tab::after{content:"";position:absolute;top:calc(100% - 1px);left:-1px;right:-1px;height:13px;background:var(--dye);pointer-events:none}
+ .sheet{z-index:1}
+}
