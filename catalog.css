@@ -43,7 +43,7 @@ a:hover{text-decoration-color:currentColor}
 .meta{position:absolute;left:0;right:43px;top:16px;display:flex;align-items:center;gap:6px;min-height:40px;color:var(--muted);font-size:13px;font-family:var(--sans);pointer-events:none}
 .meta .save{margin-left:auto;pointer-events:auto}
 .meta i{width:27px;height:1px;background:#b6b5ad;margin:0 9px}
-.meta .code,.prose .abstract strong{display:table;position:relative;width:fit-content;font-weight:bold;text-transform:uppercase;letter-spacing:.085em;font-family:var(--sans);color:#303038;background:linear-gradient(178deg,transparent 14%,var(--tab) 16% 89%,transparent 91%);padding:3px 4px;margin-left:-1px}
+.meta .code,.prose .abstract strong{display:table;position:relative;width:fit-content;font-weight:bold;text-transform:uppercase;letter-spacing:.085em;font-family:var(--sans);color:var(--muted);background:none;padding:0;margin-left:0}
 .ico{height:40px;width:40px;flex-shrink:0;border-radius:50%;position:relative;color:#383c3b}
 .save[aria-pressed=true] svg{fill:currentColor}
 .quick{border-block:1px solid var(--line);display:flex;gap:28px;align-items:center;color:var(--link);font-size:14px;margin:2px 0 31px}
