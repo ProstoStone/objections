@@ -392,3 +392,11 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 }
 
 :root[data-site-theme=dark] .sheet{border-top-color:var(--tab)}
+
+@media screen{
+ .question.reading{border-top-color:transparent}
+ .reading .qhead::before,.reading .qhead::after{content:"";position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));height:1px;background:var(--line);pointer-events:none;z-index:1}
+ .reading .qhead::before{top:-1px}
+ .reading .qhead::after{bottom:0}
+ .reading .quick{border-top-color:transparent}
+}
