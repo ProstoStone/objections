@@ -405,3 +405,9 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  :root[data-reader-theme=dark] .qhead:hover,:root[data-reader-theme=dark] .bhead:hover{color:#fff}
  :root[data-reader-theme=dark] .qhead:hover .pm{background:color-mix(in srgb,var(--tab) 18%,transparent);color:#fff}
 }
+
+.topline>.all-projects{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;white-space:nowrap;height:36px;font:400 11px/1 var(--sans);color:#777b7b;text-decoration:none}
+.topline>.all-projects:hover{text-decoration:underline}
+:root[data-site-theme=dark] .topline>.all-projects{color:#aaa9a5}
+@media(max-width:760px){.topline>.all-projects{margin-left:auto;height:33px;font-size:10px}.topline>.lang{margin-left:0}}
+@media(max-width:420px){.topline>.all-projects{font-size:9px;white-space:normal;text-align:center;min-width:0;flex-shrink:1;max-width:48px}}
