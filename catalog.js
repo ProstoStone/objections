@@ -52,7 +52,7 @@ function configureTools(){
  btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',15)+tr('Свернуть','Collapse'),'pinClose','hidden')+
  '<div class="icons">'+icon('search',tr('Искать по всем статьям','Search all articles'),'search',19)+
  btn('marks',tr('Закладки','Bookmarks'),ic('mark',18)+'<i '+(marks.size?'':'hidden')+'></i>','ico marks')+
- btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+'</div>';
+ btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+btn('togglePaper',tr('Сменить тему','Toggle theme'),'◐','ico reader-symbol')+'</div>';
  const attach=()=>{(mobileLayout.matches?$('.sheet'):$('.bar')).append(tools);refresh()};
  attach();mobileLayout.addEventListener('change',attach)
 }
@@ -306,6 +306,7 @@ function action(s){
   case 'size':resizeText(+k);break;
   case 'font':readerFont=k;set('readerFont',k);applyReader();settings();break;
   case 'spacing':readerSpacing=k;set('readerSpacing',k);applyReader();settings();break;
+  case 'togglePaper':readerTheme=readerTheme==='dark'?'light':'dark';set('readerTheme',readerTheme);applyReader();break;
   case 'paper':readerTheme=k;set('readerTheme',k);applyReader();settings();break;
   case 'search':case 'marks':search(a);break;
   case 'mark':{
