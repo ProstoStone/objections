@@ -447,3 +447,11 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 
 .fullscreen-control{display:none!important}
 @media (orientation:landscape) and (max-height:650px){.fullscreen-control:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center}.fullscreen-control[aria-pressed=true] svg{transform:rotate(180deg)}}
+
+/* Keep the toolbar divider continuous beneath the embedded reader controls. */
+@media screen and (orientation:landscape) and (max-height:650px){
+ .bar>#tools{background:transparent}
+ .bar>#tools::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:#d4d1c7;pointer-events:none;z-index:2}
+ :root[data-reader-theme=dark] .bar>#tools::after{background:var(--line)}
+ :root[data-site-theme=dark] .bar>#tools::after{background:#494949}
+}
