@@ -47,7 +47,7 @@ function layout(){
  $('#sub').innerHTML=tabs[ti].map(([label,ss])=>tag(label,total(ss),'sub/'+ss[0],'subtab',ss.includes(sec))).join('');
 }
 function configureTools(){
- const book=$('#nameplate svg').outerHTML;
+ const book=ic('book',20);
  tools.innerHTML=btn('cover',tr('Закрыть блокнот','Close notebook'),book+'<span>'+tr('Закрыть блокнот','Close notebook')+'</span>','shut')+
  btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',15)+tr('Свернуть','Collapse'),'pinClose','hidden')+
  '<div class="icons">'+icon('search',tr('Искать по всем статьям','Search all articles'),'search',19)+
