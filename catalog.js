@@ -52,7 +52,7 @@ function configureTools(){
  btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',15)+tr('Свернуть','Collapse'),'pinClose','hidden')+
  '<div class="icons">'+icon('search',tr('Искать по всем статьям','Search all articles'),'search',19)+
  btn('marks',tr('Закладки','Bookmarks'),ic('mark',18)+'<i '+(marks.size?'':'hidden')+'></i>','ico marks')+
- btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+btn('togglePaper',tr('Сменить тему','Toggle theme'),'◐','ico reader-symbol')+btn('fullscreen',tr('На весь экран','Full screen'),'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>','ico fullscreen-control')+'</div>';
+ btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+btn('togglePaper',tr('Сменить тему','Toggle theme'),'◐','ico reader-symbol')+btn('fullscreen',tr('На весь экран','Full screen'),'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5 M15 4h5v5 M4 15v5h5 M20 15v5h-5"/></svg>','ico fullscreen-control')+'</div>';
  const attach=()=>{(mobileLayout.matches?$('.sheet'):$('.bar')).append(tools);refresh()};
  const fs=$('.fullscreen-control');fs.hidden=false;
  const syncFS=()=>{const active=!!(document.fullscreenElement||document.webkitFullscreenElement)||window.scrollY>24;fs.setAttribute('aria-pressed',String(active));fs.title=active?tr('Выйти из полноэкранного режима','Exit full screen'):tr('На весь экран','Full screen');};window.addEventListener('scroll',syncFS,{passive:true});document.addEventListener('fullscreenchange',syncFS);document.addEventListener('webkitfullscreenchange',syncFS);syncFS();
@@ -136,7 +136,7 @@ function title(){
 function snapshot(){return {s:sec,id:opened,y:flow.scrollTop,back:savedY}}
 function record(replace){
  const hash=onCover?'#cover':'#list/'+(opened?'cr-'+opened:'section-'+letter(sec));
- try{history[replace?'replaceState':'pushState'](snapshot(),'',hash);if(!replace)window.dispatchEvent(new Event('mf-catalog-step'))}catch{}
+ try{history[replace?'replaceState':'pushState']({...snapshot(),mfCatalogDepth:(history.state?.mfCatalogDepth||0)+(replace?0:1)},'',hash);if(!replace)window.dispatchEvent(new Event('mf-catalog-step'))}catch{}
  title()
 }
 function rerender(s,id=null,pos=null){
@@ -357,4 +357,4 @@ document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjus
 
 
 // Shared contextual return, loaded after initial notebook routing.
-{const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228-3';document.head.append(script);}
+{const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228-4';document.head.append(script);}
