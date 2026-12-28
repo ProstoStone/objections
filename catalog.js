@@ -52,10 +52,8 @@ function configureTools(){
  btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',15)+tr('Свернуть','Collapse'),'pinClose','hidden')+
  '<div class="icons">'+icon('search',tr('Искать по всем статьям','Search all articles'),'search',19)+
  btn('marks',tr('Закладки','Bookmarks'),ic('mark',18)+'<i '+(marks.size?'':'hidden')+'></i>','ico marks')+
- btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+btn('togglePaper',tr('Сменить тему','Toggle theme'),'◐','ico reader-symbol')+btn('fullscreen',tr('На весь экран','Full screen'),'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5 M15 4h5v5 M4 15v5h5 M20 15v5h-5"/></svg>','ico fullscreen-control')+'</div>';
+ btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+btn('togglePaper',tr('Сменить тему','Toggle theme'),'◐','ico reader-symbol')+'</div>';
  const attach=()=>{(mobileLayout.matches?$('.sheet'):$('.bar')).append(tools);refresh()};
- const fs=$('.fullscreen-control');fs.hidden=false;
- const syncFS=()=>{const active=!!(document.fullscreenElement||document.webkitFullscreenElement)||window.scrollY>24;fs.setAttribute('aria-pressed',String(active));fs.title=active?tr('Выйти из полноэкранного режима','Exit full screen'):tr('На весь экран','Full screen');};window.addEventListener('scroll',syncFS,{passive:true});document.addEventListener('fullscreenchange',syncFS);document.addEventListener('webkitfullscreenchange',syncFS);syncFS();
  attach();mobileLayout.addEventListener('change',attach)
 }
 function code(q){return '<span class="code">CR-'+q.id+'</span>'}
@@ -309,7 +307,6 @@ function action(s){
   case 'size':resizeText(+k);break;
   case 'font':readerFont=k;set('readerFont',k);applyReader();settings();break;
   case 'spacing':readerSpacing=k;set('readerSpacing',k);applyReader();settings();break;
-  case 'fullscreen':{const d=document,el=d.documentElement;const exit=d.exitFullscreen||d.webkitExitFullscreen;const enter=el.requestFullscreen||el.webkitRequestFullscreen;const fallback=()=>window.scrollTo(0,window.scrollY>24?0:Math.max(0,document.documentElement.scrollHeight-window.innerHeight));try{if(d.fullscreenElement||d.webkitFullscreenElement){if(exit)exit.call(d);}else if(enter){const p=enter.call(el);if(p&&p.catch)p.catch(fallback);}else fallback();}catch{fallback();}break;}
   case 'togglePaper':siteTheme=siteTheme==='dark'?'light':'dark';readerTheme=siteTheme;set('siteTheme',siteTheme);set('readerTheme',readerTheme);applyReader();break;
   case 'paper':readerTheme=k;set('readerTheme',k);applyReader();settings();break;
   case 'search':case 'marks':search(a);break;
