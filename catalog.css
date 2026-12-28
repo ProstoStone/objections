@@ -400,3 +400,8 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  .reading .qhead::after{bottom:0}
  .reading .quick{border-top-color:transparent}
 }
+
+@media (hover:hover){
+ :root[data-reader-theme=dark] .qhead:hover,:root[data-reader-theme=dark] .bhead:hover{color:#fff}
+ :root[data-reader-theme=dark] .qhead:hover .pm{background:color-mix(in srgb,var(--tab) 18%,transparent);color:#fff}
+}
