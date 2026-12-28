@@ -52,7 +52,7 @@ function configureTools(){
  btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',15)+tr('Свернуть','Collapse'),'pinClose','hidden')+
  '<div class="icons">'+icon('search',tr('Искать по всем статьям','Search all articles'),'search',19)+
  btn('marks',tr('Закладки','Bookmarks'),ic('mark',18)+'<i '+(marks.size?'':'hidden')+'></i>','ico marks')+
- btn('type',tr('Размер текста','Text size'),tr('Аа','Aa'),'ico size')+'</div>';
+ btn('size/-1',tr('Уменьшить текст','Decrease text size'),'−','ico reader-symbol')+btn('type',tr('Настройки чтения','Reading settings'),'A','ico reader-symbol')+btn('size/1',tr('Увеличить текст','Increase text size'),'+','ico reader-symbol')+'</div>';
  const attach=()=>{(mobileLayout.matches?$('.sheet'):$('.bar')).append(tools);refresh()};
  attach();mobileLayout.addEventListener('change',attach)
 }
@@ -276,8 +276,12 @@ function search(which){
   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('.hit')?.click()}}
  }
 }
+let readerFont=get('readerFont','book'),readerSpacing=get('readerSpacing','normal'),readerTheme=get('readerTheme','light');
+function applyReader(){root.dataset.readerFont=readerFont;root.dataset.readerSpacing=readerSpacing;root.dataset.readerTheme=readerTheme}
+applyReader();
+function readerOptions(){return '<div class="reader-options">'+[['font/book',tr('Книжный','Book')],['font/serif',tr('С засечками','Serif')],['font/sans',tr('Без засечек','Sans')],['spacing/compact',tr('Плотный','Compact')],['spacing/normal',tr('Обычный','Normal')],['spacing/wide',tr('Свободный','Wide')],['paper/light',tr('Светлая','Light')],['paper/sepia',tr('Сепия','Sepia')],['paper/dark',tr('Тёмная','Dark')]].map(([a,t])=>btn(a,t,t,'reader-choice','aria-pressed="'+[readerFont,readerSpacing,readerTheme].includes(a.split('/')[1])+'"')).join('')+'</div>'}
 function settings(){
- panel('settings',tr('Размер текста','Text size'),'<div class="sizeSetting">'+icon('size/-1',tr('Уменьшить','Decrease'),'minus',19,'',size<=15?'disabled':'')+'<span>'+size+' px</span>'+icon('size/1',tr('Увеличить','Increase'),'plus',19,'',size>=25?'disabled':'')+'</div><p class="sample">'+tr('Всё, что есть, есть явление. Явление одно.','All that exists is the phenomenon. The phenomenon is one.')+'</p>'+btn('size/0',tr('По умолчанию','Reset to default'),tr('По умолчанию','Reset to default'),'restore'))
+ panel('settings',tr('Настройки чтения','Reading settings'),readerOptions()+'<div class="sizeSetting">'+icon('size/-1',tr('Уменьшить','Decrease'),'minus',19,'',size<=15?'disabled':'')+'<span>'+size+' px</span>'+icon('size/1',tr('Увеличить','Increase'),'plus',19,'',size>=25?'disabled':'')+'</div><p class="sample">'+tr('Всё, что есть, есть явление. Явление одно.','All that exists is the phenomenon. The phenomenon is one.')+'</p>'+btn('size/0',tr('По умолчанию','Reset to default'),tr('По умолчанию','Reset to default'),'restore'))
 }
 function resizeText(delta){
  const el=$$('.prose>*').find(n=>offset(n)+n.offsetHeight>60);
@@ -285,7 +289,7 @@ function resizeText(delta){
  size=delta?Math.min(25,Math.max(15,size+delta)):18;set('size',size);
  root.style.setProperty('--ratio',size/18);
  if(el)adjust(el,y);
- settings();refresh()
+ if(modal.open)settings();refresh()
 }
 function action(s){
  const [a,k]=s.split('/');
@@ -300,6 +304,9 @@ function action(s){
   case 'jump':jump(k);break;
   case 'type':settings();break;
   case 'size':resizeText(+k);break;
+  case 'font':readerFont=k;set('readerFont',k);applyReader();settings();break;
+  case 'spacing':readerSpacing=k;set('readerSpacing',k);applyReader();settings();break;
+  case 'paper':readerTheme=k;set('readerTheme',k);applyReader();settings();break;
   case 'search':case 'marks':search(a);break;
   case 'mark':{
     marks.has(k)?marks.delete(k):marks.add(k);set('marks',[...marks]);
