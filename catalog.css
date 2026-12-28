@@ -411,3 +411,10 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 :root[data-site-theme=dark] .topline>.all-projects{color:#aaa9a5}
 @media(max-width:760px){.topline>.all-projects{margin-left:auto;height:33px;font-size:10px}.topline>.lang{margin-left:0}}
 @media(max-width:420px){.topline>.all-projects{font-size:9px;white-space:normal;text-align:center;min-width:0;flex-shrink:1;max-width:48px}}
+
+@media screen and (min-width:761px){
+ .topline{gap:16px}
+ .topline>#nameplate{margin-left:auto;margin-right:0}
+ .topline>.all-projects,.topline>.lang{margin:0;padding:0;min-width:0;width:auto}
+ .topline>.lang{height:36px}
+}
