@@ -352,3 +352,6 @@ boot();
 $('#corpus').remove();
 document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjust(active());refresh()});
 
+
+// Shared contextual return, loaded after initial notebook routing.
+{const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228';document.head.append(script);}
