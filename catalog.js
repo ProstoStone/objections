@@ -329,7 +329,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
- if(onCover){if(e.key==='Enter'||e.key===' '){e.preventDefault();showCover(false)}return}
+ if(onCover){if(!e.target.closest('button,a')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showCover(false)}return}
  if(e.key==='/'){e.preventDefault();search('search');return}
  if(e.key==='Escape'){opened?collapse():showCover(true);return}
  if(!e.target.closest('button,a,.tableBox')&&['PageDown','PageUp','End','Home',' '].includes(e.key)){
