@@ -191,6 +191,7 @@ function finishCover(){
  root.dataset.cover=onCover?'yes':'no';
  app.inert=onCover;cover.inert=!onCover;
  if(onCover){
+  cover.scrollTop=0;
   $('#uncover').setAttribute('aria-label',opened||flow.scrollTop>24?tr('Продолжить чтение','Resume reading'):tr('Открыть блокнот','Open notebook'));
   $('#uncover').focus({preventScroll:true})
  }else{
@@ -208,6 +209,7 @@ function showCover(closing){
  if(reduced.matches||!cover.animate){finishCover();return}
  travelling=true;
  cover.hidden=false;root.dataset.cover='turning';
+ if(closing)cover.scrollTop=0;
  app.inert=true;cover.inert=true;
  const paper=rect(app),book=rect($('.volume'));
  const scale='translate('+(book.left+book.width/2-paper.left-paper.width/2)+'px,'+(book.top+book.height/2-paper.top-paper.height/2)+'px) scale('+(book.width/paper.width)+','+(book.height/paper.height)+')';
@@ -349,6 +351,8 @@ $('.topline .lang').before(projectsLink);
 configureTools();
 window.addEventListener('popstate',boot);window.addEventListener('resize',refresh);
 boot();
+const ecosystemFooter=$('#corpus>.ecosystem-footer');
+if(ecosystemFooter){ecosystemFooter.querySelector('.catalog-footer-top').setAttribute('href','#cover');cover.append(ecosystemFooter)}
 $('#corpus').remove();
 document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjust(active());refresh()});
 
