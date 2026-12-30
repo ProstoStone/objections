@@ -129,7 +129,7 @@ const switcher=$('.topline .lang');
 function title(){
  switcher.hash=opened?'list/cr-'+opened:'list/section-'+letter(sec);
  const base=tr('Каталог критики','Catalog of Criticism');
- document.title=onCover?base+tr(' — Монофеноменализм и «Модель явления»',' — Monophenomenalism and the Model of the Phenomenon'):opened?byId.get(opened).t+' — '+base:base+' · '+themes[slot(sec)]
+ document.title=onCover?base+tr(' - Монофеноменализм и «Модель явления»',' - Monophenomenalism and the Model of the Phenomenon'):opened?byId.get(opened).t+' - '+base:base+' · '+themes[slot(sec)]
 }
 function snapshot(){return {s:sec,id:opened,y:flow.scrollTop,back:savedY}}
 function record(replace){
