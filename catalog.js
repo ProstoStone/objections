@@ -351,8 +351,8 @@ $('.topline .lang').before(projectsLink);
 configureTools();
 window.addEventListener('popstate',boot);window.addEventListener('resize',refresh);
 boot();
-const ecosystemFooter=$('#corpus>.ecosystem-footer');
-if(ecosystemFooter){ecosystemFooter.querySelector('.catalog-footer-top').setAttribute('href','#cover');cover.append(ecosystemFooter)}
+const ecosystemFooter=$('#corpus>.catalog-footer-tail');
+if(ecosystemFooter){ecosystemFooter.querySelector('.es-footer-to-top').setAttribute('href','#cover');cover.append(ecosystemFooter)}
 $('#corpus').remove();
 document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjust(active());refresh()});
 

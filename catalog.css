@@ -466,8 +466,8 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 /* A static footer follows the full-screen cover, never shrinks the reading sheet. */
 #jacket{display:block;overflow-x:hidden;overflow-y:auto;padding-bottom:0;overscroll-behavior:contain}
 #jacket>.cover-stage{height:100%;min-height:100dvh;display:grid;place-items:center;overflow:hidden;padding-bottom:1.9dvh}
-#jacket>.ecosystem-footer{width:min(calc(100% - 2 * clamp(18px,5vw,40px)),900px);margin:0 auto max(20px,env(safe-area-inset-bottom));font-family:var(--sans);color:var(--text)}
-#corpus>.ecosystem-footer{margin-top:28px;font-family:var(--sans)}
-#corpus>.ecosystem-footer .es-footer-local-note{margin:0}
-:root[data-site-theme=dark] #jacket>.ecosystem-footer{color:#dedbd4}
-:root[data-site-theme=dark] #jacket>.ecosystem-footer a{color:inherit}
+#jacket>.catalog-footer-tail{width:min(calc(100% - 2 * clamp(18px,5vw,40px)),900px);margin:0 auto max(20px,env(safe-area-inset-bottom));font-family:var(--sans);color:var(--text)}
+#corpus>.catalog-footer-tail{margin-top:28px;font-family:var(--sans)}
+#corpus>.catalog-footer-tail .es-footer-local-note{margin:0}
+:root[data-site-theme=dark] #jacket>.catalog-footer-tail{color:#dedbd4}
+:root[data-site-theme=dark] #jacket>.catalog-footer-tail a{color:inherit}
