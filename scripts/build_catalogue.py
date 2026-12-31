@@ -161,7 +161,7 @@ def article_page(data: Corpus, entry: Entry) -> str:
     en = lang == "en"
     other = "ru" if en else "en"
     name = "Catalog of Criticism" if en else "Каталог критики"
-    notebook_label = "Open in the notebook" if en else "Открыть в блокноте"
+    notebook_label = "Open in the catalog" if en else "Открыть в каталоге"
     catalogue_label = "All articles" if en else "Все статьи"
     article_link = canonical(lang, entry.id)
     description_text = description(entry)
@@ -193,7 +193,7 @@ def article_page(data: Corpus, entry: Entry) -> str:
 <link rel="alternate" hreflang="en" href="{canonical("en", entry.id)}">
 <link rel="alternate" hreflang="x-default" href="{canonical("ru", entry.id)}">
 <link rel="icon" href="{assets}icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{assets}catalog.css?v=footer-width-20261231">
+<link rel="stylesheet" href="{assets}catalog.css?v=rear-9625-1">
 <link rel="stylesheet" href="{assets}article.css">
 <link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
 <script type="application/ld+json">{ld}</script>

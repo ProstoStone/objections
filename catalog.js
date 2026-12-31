@@ -1,6 +1,6 @@
 'use strict';
 (async()=>{
-// The compact public notebook contains a linked fallback TOC. Load the exact
+// The compact public catalog contains a linked fallback TOC. Load the exact
 // authoritative corpus only for the interactive reader; no-JS users keep the TOC.
 const shell=document.querySelector('#corpus');
 let sourceCorpus=shell,queuedOpen=false;
@@ -82,8 +82,8 @@ function layout(){
  $('#sub').innerHTML=tabs[ti].map(([label,ss])=>tag(label,total(ss),'sub/'+ss[0],'subtab',ss.includes(sec))).join('');
 }
 function configureTools(){
- const book=ic('book',20);
- tools.innerHTML=btn('cover',tr('Закрыть блокнот','Close notebook'),book+'<span>'+tr('Закрыть блокнот','Close notebook')+'</span>','shut')+
+ const book=ic('close',20);
+ tools.innerHTML=btn('cover',tr('Закрыть каталог','Close catalog'),book+'<span>'+tr('Закрыть каталог','Close catalog')+'</span>','shut')+
  btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',15)+tr('Свернуть','Collapse'),'pinClose','hidden')+
  '<div class="icons">'+icon('search',tr('Искать по всем статьям','Search all articles'),'search',19)+
  btn('marks',tr('Закладки','Bookmarks'),ic('mark',18)+'<i '+(marks.size?'':'hidden')+'></i>','ico marks')+
@@ -168,7 +168,7 @@ function title(){
 }
 function snapshot(){return {s:sec,id:opened,y:flow.scrollTop,back:savedY}}
 function record(replace){
- const hash=onCover?'#cover':'#list/'+(opened?'cr-'+opened:'section-'+letter(sec));
+ const hash=onCover?(rear?'#back-cover':'#cover'):'#list/'+(opened?'cr-'+opened:'section-'+letter(sec));
  try{history[replace?'replaceState':'pushState']({...snapshot(),mfCatalogDepth:(history.state?.mfCatalogDepth||0)+(replace?0:1)},'',hash);if(!replace)window.dispatchEvent(new Event('mf-catalog-step'))}catch{}
  title()
 }
@@ -219,7 +219,35 @@ function follow(id){
  record(true);rerender(byId.get(id).s,id);
  record(false);active().querySelector('button').focus({preventScroll:true})
 }
-let onCover=true,travelling=false,turns=[];
+let rear=false,onCover=true,travelling=false,turns=[];
+const back=document.createElement('section');
+back.className='rear-panel';
+back.setAttribute('aria-label',tr('Задняя обложка','Back cover'));
+const footerLinks=$('.catalog-footer-tail');
+const groupsOnBack=Array.from(footerLinks.querySelectorAll('.es-footer-group'),nav=>{
+ const group=document.createElement('nav');
+ const label=nav.querySelector('.es-footer-label').textContent;
+ group.setAttribute('aria-label',label);
+ const heading=document.createElement('h3');
+ heading.textContent=label;
+ group.append(heading,...Array.from(nav.querySelectorAll('a'),a=>a.cloneNode(true)));
+ return group
+});
+groupsOnBack[0].append(footerLinks.querySelector('.es-footer-tools-links a').cloneNode(true));
+back.innerHTML='<h2>'+tr('Каталог критики','Catalog of Criticism')+'</h2>';
+back.append(...groupsOnBack);
+const backActions=document.createElement('div');
+backActions.className='rear-actions';
+backActions.innerHTML=btn('uncover',tr('Продолжить чтение','Resume reading'),tr('Продолжить чтение','Resume reading'),'resume')+
+ btn('front',tr('Лицевая обложка','Front cover'),tr('Лицевая обложка','Front cover'));
+back.append(backActions);
+$('.board').append(back);
+function displaySide(value){
+ rear=value;
+ cover.classList.toggle('rear',rear);
+ $('#jacket>.lang').hash=rear?'back-cover':'cover';
+ back.hidden=!rear;
+}
 function finishCover(){
  for(let a of turns)a.cancel();
  turns=[];travelling=false;cover.hidden=!onCover;
@@ -227,8 +255,8 @@ function finishCover(){
  app.inert=onCover;cover.inert=!onCover;
  if(onCover){
   cover.scrollTop=0;
-  $('#uncover').setAttribute('aria-label',opened||flow.scrollTop>24?tr('Продолжить чтение','Resume reading'):tr('Открыть блокнот','Open notebook'));
-  $('#uncover').focus({preventScroll:true})
+  $('#uncover').setAttribute('aria-label',opened||flow.scrollTop>24?tr('Продолжить чтение','Resume reading'):tr('Открыть каталог','Open catalog'));
+  ;(rear?back.querySelector('.resume'):$('#uncover')).focus({preventScroll:true})
  }else{
   refresh();flow.focus({preventScroll:true})
  }
@@ -239,7 +267,7 @@ function showCover(closing){
  if(modal.open)modal.close();
  clearMotion();
  flow.scrollTo({top:flow.scrollTop,behavior:'instant'});
- record(true);onCover=closing;
+ record(true);if(closing)displaySide(true);onCover=closing;
  record(false);
  if(reduced.matches||!cover.animate){finishCover();return}
  travelling=true;
@@ -251,8 +279,9 @@ function showCover(closing){
  const options={duration:closing?495:565,fill:'both',easing:'cubic-bezier(.44,.07,.17,1)',direction:closing?'reverse':'normal'};
  const move=(el,frames)=>{const a=el.animate(frames,options);turns.push(a);return a};
  move(app,[{transform:scale,opacity:0},{transform:scale,opacity:1,offset:.24},{transform:'none',opacity:1}]);
- move($('.board'),[{transform:'rotateY(0)'},{transform:'rotateY(-48deg)',offset:.42},{transform:'rotateY(-103deg) translateZ(2px)',offset:.86},{transform:'rotateY(-112deg)'}]);
- move($('.volume'),[{transform:'translateX(-.35%)'},{transform:'translateX(-.35%)',offset:.19},{transform:'translateX(-16%)'}]);
+ const angle=rear?1:-1;
+ move($('.board'),[{transform:'rotateY(0)'},{transform:'rotateY('+(angle*48)+'deg)',offset:.42},{transform:'rotateY('+(angle*103)+'deg) translateZ(2px)',offset:.86},{transform:'rotateY('+(angle*112)+'deg)'}]);
+ move($('.volume'),[{transform:'translateX(-.35%)'},{transform:'translateX(-.35%)',offset:.19},{transform:'translateX('+(rear?16:-16)+'%)'}]);
  for(let el of [$('.leaves'),$('.ribbon')])move(el,[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.4},{opacity:0}]);
  move(cover,[{opacity:1},{opacity:1,offset:.53},{opacity:0,offset:.88},{opacity:0}]).onfinish=finishCover
 }
@@ -260,6 +289,7 @@ function boot(){
  if(modal.open)modal.close();
  const route=location.hash.match(/^#(?:list\/)?(cr|section)-(\d+)$/);
  const state=history.state;
+ displaySide(location.hash==='#back-cover');
  onCover=!route;
  const id=route?(route[1]==='cr'&&byId.has(route[2])?route[2]:null):byId.has(state?.id)?state.id:null;
  const index=id?byId.get(id).s:route?Number(route[2])-1:state?.s;
@@ -336,6 +366,7 @@ function action(s){
   case 'closeArticle':collapse();break;
   case 'theme':sectionNav(memory[+k]);break;
   case 'sub':sectionNav(+k);break;
+  case 'front':displaySide(false);record(false);finishCover();break;
   case 'cover':showCover(true);break;
   case 'uncover':showCover(false);break;
   case 'outline':outline();break;
@@ -366,7 +397,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
- if(onCover){if(!e.target.closest('button,a')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showCover(false)}return}
+ if(onCover){if(rear&&e.key==='Escape'){showCover(false);return}if(!e.target.closest('button,a')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showCover(false)}return}
  if(e.key==='/'){e.preventDefault();search('search');return}
  if(e.key==='Escape'){opened?collapse():showCover(true);return}
  if(!e.target.closest('button,a,.tableBox')&&['PageDown','PageUp','End','Home',' '].includes(e.key)){
@@ -393,7 +424,7 @@ if(queuedOpen&&onCover)showCover(false);
 document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjust(active());refresh()});
 
 
-// Shared contextual return, loaded after initial notebook routing.
+// Shared contextual return, loaded after initial catalog routing.
 {const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228-4';document.head.append(script);}
 
 })().catch(error=>{document.documentElement.classList.remove('js');console.error('Catalogue unavailable; showing the static catalogue.',error)});

@@ -328,7 +328,7 @@ html[lang=en] .subtitle{font-size:3cqw;letter-spacing:.022em}
 #corpus article{overflow-x:auto}
 html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 
-/* Reader preferences: retain existing notebook and toolbar geometry. */
+/* Reader preferences: retain existing catalog and toolbar geometry. */
 #tools .reader-symbol{border:0;background:transparent;box-shadow:none;border-radius:0;width:24px;min-width:24px;font-size:20px;gap:0}
 #tools .reader-symbol:hover{color:var(--link)}
 .reader-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -360,7 +360,7 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 :root[data-site-theme=dark][data-reader-theme=light] .sheet{color-scheme:light}
 :root[data-site-theme=dark][data-reader-theme=sepia] .sheet{color-scheme:light}
 
-/* Quiet, compact notebook controls. */
+/* Quiet, compact catalog controls. */
 #nameplate{font-family:var(--sans);font-weight:700;font-size:14px;color:#777b7b}
 #nameplate svg{display:none}
 #tools .ico,#tools .reader-symbol,#tools .pinClose,#tools .shut{color:#777b7b}
@@ -411,7 +411,7 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  .topline>.lang{height:36px}
 }
 
-/* Tabs must sit flush on the notebook edge, including narrow screens. */
+/* Tabs must sit flush on the catalog edge, including narrow screens. */
 .topline{align-items:flex-end}
 @media(max-width:760px){
  .topline{gap:3px}
@@ -448,7 +448,7 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  :root[data-site-theme=dark] .bar>#tools::after{background:#494949}
 }
 
-/* Mobile browser toolbar collapse: keep the notebook fixed while the outer page scrolls. */
+/* Mobile browser toolbar collapse: keep the catalog fixed while the outer page scrolls. */
 @media screen and (any-pointer:coarse) and (max-width:1000px){
  html{height:auto;overflow-y:auto;overscroll-behavior-y:auto}
  body{position:relative;display:block;height:auto;min-height:calc(100dvh + 160px);overflow:visible;overscroll-behavior-y:auto}
@@ -472,3 +472,41 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
 #corpus>.catalog-footer-tail .es-footer-local-note{margin:0}
 :root[data-site-theme=dark] #jacket>.catalog-footer-tail{color:#dedbd4}
 :root[data-site-theme=dark] #jacket>.catalog-footer-tail a{color:inherit}
+
+/* The reader keeps the existing toolbar slots. */
+#nameplate svg{display:block;flex:none}
+#nameplate{white-space:nowrap;gap:5px}
+@media(min-width:761px) and (max-width:1000px){#nameplate span{display:none}#nameplate{min-width:34px}}
+@media(max-width:460px){#tools .shut span{display:none}#tools .shut{flex:none;justify-content:center}}
+#jacket.rear>.catalog-footer-tail,.rear .face,.rear #uncover,.rear .ribbon,.rear-panel[hidden]{display:none}
+#jacket.rear>.cover-stage{height:auto;overflow:visible;padding: max(46px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom))}
+.rear .volume{width:min(93vw, max(430px,64dvh),600px);aspect-ratio:auto}
+.rear .board{position:relative;transform-origin:99% 50%}
+.rear .board:after,.rear .leaves{transform:scaleX(-1)}
+.rear .frame{inset:4% 10% 4% 5%;pointer-events:none}
+.rear-panel{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(12px,3cqw,20px);min-height:127cqw;padding:10% 15% 10% 10%;text-align:center;color:#ffdf9f;font:600 clamp(14px,3.25cqw,18px)/1.25 var(--sans);text-shadow:0 1px 1px #170902,0 -1px 0 #391805}
+.rear-panel h2{margin:0;font:700 clamp(27px,8cqw,45px)/1.02 cormorant-garamond,Georgia,serif;letter-spacing:-.025em;color:inherit}
+.rear-panel nav,.rear-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px}
+.rear-panel h3{width:100%;margin:0 0 3px;font:700 .79em/1.4 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:inherit}
+.rear-panel a,.rear-panel button{color:inherit;font:inherit;text-shadow:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:3px;overflow-wrap:anywhere}
+.rear-panel nav{padding-top:clamp(9px,2.5cqw,16px);border-top:1px solid #f1c78373}
+.rear-panel a:hover,.rear-panel button:hover{text-decoration:underline;text-underline-offset:4px;color:#fff3d0}
+.rear-panel :focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.rear-actions{gap:6px}
+.rear-actions button{font-size:.92em;min-height:39px;padding:5px 9px;border:1px solid #e7be7899;border-radius:6px;background:#240d0633}
+.rear-actions .resume{background:#260d0659}
+.rear .board{background-color:#6c3924}
+/* Keep both actions clear of the inset leather frame. */
+.rear-panel{padding-block:max(10%,34px)}
+@media(max-width:380px),(max-height:660px){
+ .rear-panel{font-size:13px;gap:9px}
+ .rear-panel nav{gap:1px 6px;padding-top:8px}
+ .rear-panel a{padding-inline:1px;min-height:32px}
+ .rear-panel h2{font-size:clamp(21px,7.6cqw,29px)}
+ .rear-actions button{padding-inline:6px}
+}
+@media(max-width:345px){
+ .rear-panel{font-size:12.5px}
+ .rear-panel nav{column-gap:6px}
+ .rear-actions button{font-size:12px}
+}

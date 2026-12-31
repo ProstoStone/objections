@@ -1,8 +1,8 @@
 # Каталог критики / Catalog of Criticism
 
-**Single source / Единый источник:** edit the article content only in `corpus.html` (RU) and `en/corpus.html` (EN). Both complete source editions are intentionally excluded from search indexing; they are also the exact data loaded by the interactive notebook.
+**Single source / Единый источник:** edit the article content only in `corpus.html` (RU) and `en/corpus.html` (EN). Both complete source editions are intentionally excluded from search indexing; they are also the exact data loaded by the interactive catalog.
 
-Редактировать тексты следует только в этих двух исходниках. Компактные `index.html`, отдельные `cr-NNN.html` и `sitemap.xml` создаются автоматически из исходников, а не редактируются отдельно. Старые адреса блокнота `#list/cr-NNN` сохраняются. Каждая статья также доступна по самостоятельному адресу без JavaScript.
+Редактировать тексты следует только в этих двух исходниках. Компактные `index.html`, отдельные `cr-NNN.html` и `sitemap.xml` создаются автоматически из исходников, а не редактируются отдельно. Старые адреса каталога `#list/cr-NNN` сохраняются. Каждая статья также доступна по самостоятельному адресу без JavaScript.
 
 After editing / После правки, run the generator in the **same commit**:
 
