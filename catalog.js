@@ -1,9 +1,44 @@
 'use strict';
+(async()=>{
+// The compact public notebook contains a linked fallback TOC. Load the exact
+// authoritative corpus only for the interactive reader; no-JS users keep the TOC.
+const shell=document.querySelector('#corpus');
+let sourceCorpus=shell,queuedOpen=false;
+if(shell.dataset.corpusSource){
+ const jacket=document.querySelector('#jacket'),open=document.querySelector('#uncover');
+ jacket.setAttribute('aria-busy','true');
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),20000);
+ const queueClick=e=>{queuedOpen=true;e.preventDefault();e.stopImmediatePropagation()};
+ const queueKey=e=>{
+   if(!e.target.closest('button,a')&&(e.key==='Enter'||e.key===' ')){
+      queuedOpen=true;e.preventDefault();e.stopImmediatePropagation()
+   }
+ };
+ open.addEventListener('click',queueClick,true);
+ document.addEventListener('keydown',queueKey,true);
+ try{
+   if(shell.dataset.corpusSource!=='corpus.html')throw Error('Unexpected catalogue source');
+   const response=await fetch(shell.dataset.corpusSource,{signal:abort.signal});
+   if(!response.ok)throw Error('Catalogue source unavailable');
+   const parsed=new DOMParser().parseFromString(await response.text(),'text/html');
+   sourceCorpus=parsed.querySelector('#corpus');
+   if(parsed.documentElement.dataset.catalogueSource!=='1'||parsed.documentElement.lang!==document.documentElement.lang||
+      !parsed.querySelector('meta[name="robots"][content="noindex,follow"]')||!sourceCorpus)throw Error('Invalid catalogue source');
+   const expected=Array.from(shell.querySelectorAll('li[id^="cr-"]'),a=>a.id).sort();
+   const actual=Array.from(sourceCorpus.querySelectorAll('details[id^="cr-"]'),a=>a.id).sort();
+   if(expected.length!==204||expected.join(',')!==actual.join(','))throw Error('Catalogue article IDs differ');
+ }finally{
+   clearTimeout(timeout);
+   open.removeEventListener('click',queueClick,true);
+   document.removeEventListener('keydown',queueKey,true);
+   jacket.removeAttribute('aria-busy');
+ }
+}
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), body=document.body, app=$('#app'),modal=$('#dialog'),root=document.documentElement;
 const english=root.lang==='en';
 const tr=(ru,en)=>english?en:ru;
-const translationNote=$('#corpus>p')?.outerHTML||'';
-const db=$$('#corpus details').map(el=>({
+const translationNote=sourceCorpus.querySelector(':scope>p')?.outerHTML||'';
+const db=Array.from(sourceCorpus.querySelectorAll('details')).map(el=>({
  id:el.id.slice(3),s:+el.parentElement.dataset.s,minutes:+el.dataset.min,
  t:el.querySelector('summary span').textContent,
  section:el.parentElement.querySelector('h2').textContent,
@@ -353,9 +388,12 @@ window.addEventListener('popstate',boot);window.addEventListener('resize',refres
 boot();
 const ecosystemFooter=$('#corpus>.catalog-footer-tail');
 if(ecosystemFooter){ecosystemFooter.querySelector('.es-footer-to-top').setAttribute('href','#cover');cover.append(ecosystemFooter)}
-$('#corpus').remove();
+if(!shell.dataset.corpusSource)shell.remove();
+if(queuedOpen&&onCover)showCover(false);
 document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjust(active());refresh()});
 
 
 // Shared contextual return, loaded after initial notebook routing.
 {const script=document.createElement('script');script.src='https://prostostone.github.io/portal-return.js?v=objections-20261228-4';document.head.append(script);}
+
+})().catch(error=>{document.documentElement.classList.remove('js');console.error('Catalogue unavailable; showing the static catalogue.',error)});

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-article="yes">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>CR-175 · In what sense did the square remain the same color? - Catalog of Criticism</title>
+<meta name="description" content="In the article “How the gradient makes a picture”, the same green area may look different, although the color of the inner squares is called exactly the same.">
+<link rel="canonical" href="https://prostostone.github.io/objections/en/cr-175.html">
+<link rel="alternate" hreflang="ru" href="https://prostostone.github.io/objections/cr-175.html">
+<link rel="alternate" hreflang="en" href="https://prostostone.github.io/objections/en/cr-175.html">
+<link rel="alternate" hreflang="x-default" href="https://prostostone.github.io/objections/cr-175.html">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../catalog.css?v=footer-width-20261231">
+<link rel="stylesheet" href="../article.css">
+<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://prostostone.github.io/objections/en/cr-175.html","mainEntityOfPage":"https://prostostone.github.io/objections/en/cr-175.html","headline":"In what sense did the square remain the same color?","description":"In the article “How the gradient makes a picture”, the same green area may look different, although the color of the inner squares is called exactly the same.","identifier":"CR-175","inLanguage":"en","articleSection":"Additional articles and studies","isPartOf":{"@type":"CollectionPage","url":"https://prostostone.github.io/objections/en/","name":"Catalog of Criticism"},"translationOfWork":{"@type":"Article","url":"https://prostostone.github.io/objections/cr-175.html","inLanguage":"ru"}}</script>
+</head>
+<body>
+<main id="corpus" class="prose">
+<header id="catalogue-text-top" class="canonical-header">
+<nav aria-label="Catalog of Criticism"><a href="./">All articles</a><a href="./#list/cr-175">Open in the notebook</a></nav>
+<a class="lang" lang="ru" hreflang="ru" href="https://prostostone.github.io/objections/cr-175.html">RU</a>
+</header>
+<p class="canonical-section">CR-175 · Additional articles and studies</p>
+<h1>In what sense did the square remain the same color?</h1>
+<aside class="article-translation"><p>English working translation. The translation distinguishes <em>experiencing</em> (Russian <em>perezhivanie</em>) from <em>experience</em> (<em>opyt</em>). Links point to the sources cited in the Russian edition.</p></aside>
+<article id="cr-175">
+<p><strong>Abstract.</strong> In the article “How the gradient makes a picture”, the same green area may look different, although the color of the inner squares is called exactly the same. The wording, signature, markup and numerical parameters of the figure are compared. Equality is established for given fills. Different comparisons are required for judgments about visible hue, attitude to background and visibility. The conditions under which two discrepant answers of the viewer could be simultaneously correct are analyzed. Comparison with the experiment on simultaneous color contrast makes it possible to separate the illustration of mutual determination of distinctions from the claim to explain what exactly the observer will see.</p>
+<p><strong>Keywords</strong> · color, identity, visual perception, simultaneous contrast, sample matching, salience, greenness.</p>
+<h3>1. Two squares and one assurance</h3>
+<p>The reader is asked to mentally cut out of a large gradient several colored fragments. Between blue and red before stretched a strip of transitions. Now they share a common border. Next, it is proposed to compare two green squares in different environments. There are two judgments next to it. The same area may look different on a different background. And then there’s a more definitive statement.</p>
+<blockquote>
+<p>The color of the inner square remains exactly the same, while its salience and its perceived relation to the background change.</p>
+</blockquote>
+<p><a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/content/gradient.md#L20-L26">“How the gradient makes a picture”, the text before the third figure</a> [4].</p>
+<p>What is the answer to a reader who sees the inner squares as different in color? On the one hand, he just saw what the first sentence allowed. On the other hand, <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/templates/gradient-3.html#L1">picture-signature</a> assures him of the same color with particular insistence [5]. He has reason to ask at what point in comparison one should stop trusting one’s own eyes.</p>
+<p>With regard to Model of the Phenomenon, the question is complicated by the fact that green is chosen to explain the status of the property. If greenness consists in how different the experiencing is, why does the judgment of the same color take precedence over the evidence of different shades? How do we know that the same thing is transferred to another background?</p>
+<h3>2. What the picture was able to check regardless of the impression</h3>
+<p>In the original text of the explanation, after the controversial phrase, there is an indication of the third figure. <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/templates/gradient-3.html#L1">In his markings</a> two internal elements received the same class <em>same-green</em>. A name isn’t enough. In the style sheet, we can set different rules for elements of the same class depending on the parent. Therefore, it is essential <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/assets/illustrations.css#L4-L6">record-book</a> [5].</p>
+<table>
+<thead>
+<tr class="header">
+<th>Plot</th>
+<th>Color recording in the style sheet</th>
+<th>Channels R, G, B in decimal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Both inner squares</td>
+<td><code>#43a789</code></td>
+<td>67, 167, 137</td>
+</tr>
+<tr class="even">
+<td>Dark background</td>
+<td><code>#532d4d</code></td>
+<td>83, 45, 77</td>
+</tr>
+<tr class="odd">
+<td>Bright background</td>
+<td><code>#cedd79</code></td>
+<td>206, 221, 121</td>
+</tr>
+</tbody>
+</table>
+<p>The rule for both inner squares indicates the same width and height, 80 pixels of CSS. With a viewing area width of up to 560 pixels, the size of both changes by 60. The pouring remains common. Both elements have the same rule for shade. Thus, within the verified records, the color of the inner region is indeed fixed. This is the result of reading the source code. The radiation of the screen at two points was not measured, the responses of observers were not collected.</p>
+<p>The numbers serve a further purpose. The absolute difference between center and surround in the green channel is 122 on the dark background and 54 on the light one. In the red channel the corresponding differences are 16 and 139. Ranking the surrounds by the size of the gap in the first channel gives one result. Using the second channel reverses that ranking.</p>
+<p>Neither of these two rules is suggested here as a measure of apparent contrast. It is the arbitrariness of the rules that is essential to the argument. The data, which unequivocally solve the question of the equality of two triples of numbers, leave open even the choice of the method of comparing triples with neighboring values. To conclude which square is easier to notice, we also need an argument in favor of the connection of the chosen measure with this ability.</p>
+<h3>3. What is green being compared with?</h3>
+<p>We consider a restorer who was instructed to pick up a green insert to one of the squares. He asked whether it was necessary to preserve the original record when moving the figure or to ensure that a single sample on a gray field looked like a region in the composition. One task can be performed without showing a person a composition at all. For the other one, we have to show it.</p>
+<p>At the second order, the instruction to the viewer should be clarified. He could notice the action of the environment, guess that the author used the same paint twice, and consciously pick up the same samples. He could also understand the request as a requirement to convey the hue he sees now, even against the hunch of general paint. To get different selections with these instructions is possible without memory error and without changing the lighting. In the first case, the viewer solved the problem of the method of manufacture, in the second - about the similarity of the visible areas.</p>
+<p>Finally, let the rebounds coincide with the second instruction. This does not imply equal visibility. We consider a limiting case. The given color of one background exactly coincided with the pouring of the square, the shadow and contour are removed. On the other hand, the old border has been preserved. Visible color fields can be compared with the sample and where the boundaries of the inner figure can no longer be found. The request to “picture the color in the center” still makes sense. The request “show where the square ends” on one homogeneous field cannot be fulfilled. Here, the difference between the two tasks is maintained even if the place from which the color is derived is specified with complete accuracy.</p>
+<h3>4. What was measured in the study of simultaneous contrast</h3>
+<p>In the first series of experiments by S. Ratnasingam and B. Anderson [6] each color of the center corresponded to a pair of images with different environments. Within the pair, the color of the central areas was set the same. Observers compared how different the two centers in each pair looked and placed five pairs in the magnitude of the perceived difference. In this way, the researchers could change the color of the central region from pair to pair and ask which choice the influence of the two environments would be stronger.</p>
+<p>We examine what this witty technique can do to avoid. It is not necessary to believe that a judgment of resemblance to a third site on a new background will accurately convey the relationship between the two centers of origin. It is not necessary to ask what background the figure is found faster. The comparison is made between <em>pair differences</em>. The highest place in the row is given to a pair. It is impossible to determine on this basis which of its two members first attracted attention.</p>
+<p>One of the results of the work connects the magnitude of the effect with the position of the color of the center relative to the line connecting the colors of the environments in the color space used by the authors [6, experiments 1a-1c]. There is no reason to substitute three numbers from the style table as ready-made coordinates of the experiment in this conclusion. The authors describe their space setting stimuli, brightness, presentation procedure and task to observers. The coincidence of the geometric motif “center and background” does not yet ensure the coincidence of these conditions. The study provides a sample of the question, leaving open the magnitude of the effect for a given page.</p>
+<h3>5. How could the reader object?</h3>
+<p>One observer reports seeing the same green in both squares. Another says that the green on the left looks bluer. Agreement that both squares are green does not settle whether the shades match exactly. Two shades may be clearly distinguishable within one color category. Conversely, different color names may overstate the disagreement if the observers draw the boundaries between familiar terms in slightly different places.</p>
+<p>To verify a specific blueness report, each observer could be asked to independently select a sample from the same neutral field several times to the centers. The order of presentation should be changed, the initial color of the sample should vary, the backgrounds should be changed in places. We add control pairs with the same surroundings. They will allow us to find out how much the repeated selections diverge in the absence of a change of interest to us. If the systematic distinction follows the left despite the change in backgrounds, the explanation through the environment will be questioned. If it follows the background and exceeds the usual range of rebounds, the argument in favor of the influence of the background will strengthen.</p>
+<p>A different task would test visibility. In each brief display a square appears at one of several possible locations on one background, and the participant reports its location. Size, duration and the number of choices remain constant. If every answer in both series is correct, the comparison at that duration tells us little. Shorter displays might help. This test would concern detection of the figure’s location. Which of two simultaneously presented figures spontaneously attracts attention would require yet another task. These experiments are proposed here to distinguish claims. Their outcomes are unknown.</p>
+<h3>6. Greenness and sameness</h3>
+<p>In <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L282-L286">§ 1.1.9 of the Model of the Phenomenon</a>, the discussion of a property is followed by an example [2].</p>
+<blockquote>
+<p>There is an experiencing of green. The distinction of green is a concept. “Green” is the name of this distinction. These are not two separate elements - experiencing and a property - but one: experiencing as distinguished.</p>
+</blockquote>
+<p>In <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/working_map_ru.txt#L343-L349">Section 3.4 of the second part of the Working Map</a>, the reference to greenness is intended to eliminate the image of a separate mechanism that would contribute color to an initially colorless experiencing [3]. But the proposition “this is green” and the judgment “this is exactly the same shade as before” make different demands on the researcher. In the second case, he is also responsible for the basis on which the two cases are compared and the difference he has agreed to ignore.</p>
+<p>There is a more serious opportunity for the critic. If, in any viewer’s answer, one can say that green differed as it differed, what adds that description to the answer itself? Within the scope of the task of predicting the direction of the hue shift, it really adds nothing. But it excludes a certain interpretation of the figure, according to which there is an undetermined experiencing at the entrance, and the figure who cuts out the areas provides it with qualities. <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/content/gradient.md#L14-L18">In the scissors explanation</a> explains why the analogy is limited [4]. This is a significant limitation of the way of description. Its adoption leaves rival explanations of color contrast open to comparison.</p>
+<p>In <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/monophenomenalism_ru.txt#L194-L199">§ 6.2 of Monophenomenalism</a> the empirical verification of specific consequences to which the experimental content is attributed is separately provided [1]. Here, this reservation can be used literally. If the phrase about the change of visibility refers to the behavior of observers, it cannot be protected by reference to the status of the original position. Conversely, the same success of detection on two backgrounds at a certain duration would not disprove the Model of the Phenomenon’s position on the distinction of green.</p>
+<h3>Conclusion</h3>
+<p>The statement of the sameness has an accurate and proven meaning for filling the two elements of the picture. The environments are different. This information is enough to show how, while maintaining one parameter, relations to neighboring areas change. To speak on this basis about the immutability of the shade experienced would be premature. It is also premature to promise each viewer a change in visibility.</p>
+<p>A caption can distinguish the two comparisons. “The two inner squares have been assigned the same color. Their backgrounds differ. Do the shades look alike? Are the edges of the squares equally easy to see?” This wording allows for reports of different shades with equally distinct edges, as well as reports of a difference in the edges alone.</p>
+<p>The objection is well-founded with regard to the transition from a stored fill to an unconditional report of what has changed in the observer. The clarification preserves the philosophical meaning of the illustration. To distinguish between two compositions, it is not necessary to assign different values to them for each element that enters them. To name a specific difference in experiencing, the reader should be given the opportunity to discover it, including the opportunity to report that he did not find it in the proposed comparison.</p>
+<h3>Related questions</h3>
+<p><a href="./cr-041.html">CR-041</a> discusses the status of the illusion, <a href="./cr-063.html">CR-063</a> discusses the possibility of noticing a change, and <a href="./cr-072.html">CR-072</a> discusses the question of matching qualities with an unnoticed difference. <a href="./cr-135.html">CR-135</a> refers to the ratio of the measured to the experienced. <a href="./cr-203.html">CR-203</a> is investigating whether it is possible to predict which permutation will reveal the difference in shades.</p>
+<h3>Sources and references</h3>
+<ol type="1">
+<li>Dudnikov, R. V. <a href="https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html">Monophenomenalism</a>. Working draft. Version 1. 2026. § 6.2.</li>
+<li>Dudnikov, R. V. <a href="https://prostostone.github.io/Monophenomenalism/model-1.html">Model of the Phenomenon</a>. Working draft. Version 2. 2026. § 1.1.9.</li>
+<li>Dudnikov, R. V. (author of the original works and clarifications). <a href="https://prostostone.github.io/Monophenomenalism/working_map-1.html">Working Map: Model of the Phenomenon and Monophenomenalism</a>. Version 2.0. 2026. Part II, § 3.4.</li>
+<li><a href="https://prostostone.github.io/yavlenie/gradient/">How the gradient makes a picture</a>. <em>The Phenomenon</em>. 3 November 2026. <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/content/gradient.md#L14-L26">Text, drawings 2 and 3</a>.</li>
+<li><em>The Phenomenon</em>. <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/templates/gradient-3.html#L1">Markup of the third illustration</a>. <a href="https://github.com/ProstoStone/yavlenie/blob/75a2a41403c770ceee5af29f83f0e305d82194e4/assets/illustrations.css#L4-L6">Style table of illustrations</a>. Same wording as in [4].</li>
+<li>Ratnasingam S., Anderson B. L. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5852948/">What predicts the strength of simultaneous color contrast?</a> <em>Journal of Vision</em>. 2017. Vol. 17, no. 2, art. 13. Experiment 1, experimentation 1a-1c. <a href="https://doi.org/10.1167/17.2.13">DOI 10.1167/17.2.13</a>.</li>
+</ol>
+
+</article>
+<div class="catalog-footer-tail">
+<div class="ecosystem-footer-tools"><nav class="es-footer-tools-links" aria-label="Catalogue links"><a href="https://prostostone.github.io/mapobjections/en/">Map of Objections</a></nav><a class="es-footer-to-top" href="#catalogue-text-top">Back to top ↑</a></div>
+<footer class="ecosystem-footer">
+<div class="es-footer-local">
+<strong class="es-footer-local-title">Catalog of Criticism</strong>
+<p class="es-footer-local-note">204 objections and replies on Monophenomenalism and the Model of the Phenomenon. Full articles, related questions and references.</p>
+</div>
+<div class="es-footer-common">
+<nav class="es-footer-group" aria-label="Ecosystem"><span class="es-footer-label">Ecosystem</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/en/">All projects</a>
+<a href="https://prostostone.github.io/Monophenomenalism/index.html">Original works</a>
+<a href="https://prostostone.github.io/map/en.html">Semantic Map</a>
+<a href="https://prostostone.github.io/search/">Ask a Question</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="Publications"><span class="es-footer-label">Publications</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/Monophenomenalism/texts.html">Full texts</a>
+<a href="https://prostostone.github.io/Monophenomenalism/preprints.html">preprints.ru</a>
+<a href="https://prostostone.github.io/Monophenomenalism/zenodo.html">Zenodo</a>
+<a href="https://prostostone.github.io/Monophenomenalism/philarchive.html">PhilArchive</a>
+<a href="https://orcid.org/0009-0003-2894-7386" target="_blank" rel="noopener noreferrer">ORCID</a>
+<a href="https://philpeople.org/profiles/roman-dudnikov" target="_blank" rel="noopener noreferrer">PhilPeople</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="For AI"><span class="es-footer-label">For AI</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/ai_guide_ru.txt">AI RU</a>
+<a href="https://prostostone.github.io/ai_guide_en.txt">AI EN</a>
+<a href="https://prostostone.github.io/llms.txt">TXT</a>
+<a href="https://prostostone.github.io/projects/catalog.json">JSON</a>
+<a href="https://prostostone.github.io/workspace/#lang=en&amp;section=start">Workspace</a>
+</div></nav>
+</div></footer>
+</div>
+</main>
+</body>
+</html>

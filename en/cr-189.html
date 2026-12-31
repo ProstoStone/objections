@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-article="yes">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>CR-189 · In what sense is a number the same when we construct it differently? - Catalog of Criticism</title>
+<meta name="description" content="Two constructions of the natural numbers give different answers to the question of how many elements the set representing three contains.">
+<link rel="canonical" href="https://prostostone.github.io/objections/en/cr-189.html">
+<link rel="alternate" hreflang="ru" href="https://prostostone.github.io/objections/cr-189.html">
+<link rel="alternate" hreflang="en" href="https://prostostone.github.io/objections/en/cr-189.html">
+<link rel="alternate" hreflang="x-default" href="https://prostostone.github.io/objections/cr-189.html">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../catalog.css?v=footer-width-20261231">
+<link rel="stylesheet" href="../article.css">
+<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://prostostone.github.io/objections/en/cr-189.html","mainEntityOfPage":"https://prostostone.github.io/objections/en/cr-189.html","headline":"In what sense is a number the same when we construct it differently?","description":"Two constructions of the natural numbers give different answers to the question of how many elements the set representing three contains.","identifier":"CR-189","inLanguage":"en","articleSection":"Science, language and understanding","isPartOf":{"@type":"CollectionPage","url":"https://prostostone.github.io/objections/en/","name":"Catalog of Criticism"},"translationOfWork":{"@type":"Article","url":"https://prostostone.github.io/objections/cr-189.html","inLanguage":"ru"}}</script>
+</head>
+<body>
+<main id="corpus" class="prose">
+<header id="catalogue-text-top" class="canonical-header">
+<nav aria-label="Catalog of Criticism"><a href="./">All articles</a><a href="./#list/cr-189">Open in the notebook</a></nav>
+<a class="lang" lang="ru" hreflang="ru" href="https://prostostone.github.io/objections/cr-189.html">RU</a>
+</header>
+<p class="canonical-section">CR-189 · Science, language and understanding</p>
+<h1>In what sense is a number the same when we construct it differently?</h1>
+<aside class="article-translation"><p>English working translation. The translation distinguishes <em>experiencing</em> (Russian <em>perezhivanie</em>) from <em>experience</em> (<em>opyt</em>). Links point to the sources cited in the Russian edition.</p></aside>
+<article id="cr-189">
+<p><strong>Abstract.</strong> Two constructions of the natural numbers give different answers to the question of how many elements the set representing three contains. In both, the same argument shows that exactly three numbers precede three when the sequence starts at zero. A comparison of the von Neumann and Zermelo constructions shows how the relations we choose to preserve determine what it means for a number to be the same. In assessing § 6.9 of the Model of the Phenomenon, we distinguish the number of elements in a representative set from the number of positions preceding it in the sequence.</p>
+<p><strong>Keywords</strong> · number, identity, quantity, natural number sequence, isomorphism, mathematical structuralism, Benacerraf.</p>
+<h3>1. How can the set representing three have just one element?</h3>
+<p>Two students agree that two is less than three and that two plus one equals three. Both have learned to construct numbers from sets. One says that the set representing three has three elements. The other counts just one. Has either student miscounted?</p>
+<p>The question arises when reading <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L786-L788">§ 6.9 of the <em>Model of the Phenomenon</em></a>.</p>
+<blockquote>
+<p>Number is a distinction through which concepts exist in relation to quantity. Number exists through the concepts of identity and difference (1.2.6).</p>
+</blockquote>
+<p>A critic can accept both statements and still ask <strong>what counts as identical</strong> when two constructions of a number differ even in how many elements make it up. Clarifying what counts as a single element will not help. Both students use the same concept of a set and the same rule for counting its members.</p>
+<h3>2. Two ways to construct three</h3>
+<p>In <a href="https://gwern.net/doc/philosophy/ontology/1965-benacerraf.pdf#page=2">Paul Benacerraf’s paper</a>, children already familiar with set theory learn arithmetic by identifying numbers with different sets. Here we use a version of the argument in which the sequence begins at zero. <a href="https://plato.stanford.edu/entries/structuralism-mathematics/">E. Reck and G. Schiemer’s survey, § 1.1</a>, also compares the precise rules of the two constructions.</p>
+<p>In both constructions the empty set ∅ represents zero. In the von Neumann construction, the next set contains all the elements of the preceding set plus that set itself as one more element. In the Zermelo construction, the preceding set is the sole element of the next set. We denote the two successor operations by V and Z respectively.</p>
+<ul>
+<li>V(x) = x ∪ {x}.</li>
+<li>Z(x) = {x}.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Position</th>
+<th>Von Neumann construction</th>
+<th>Zermelo construction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>∅</td>
+<td>∅</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>{∅}</td>
+<td>{∅}</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>{∅, {∅}}</td>
+<td>{{∅}}</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>{∅, {∅}, {∅, {∅}}}</td>
+<td>{{{∅}}}</td>
+</tr>
+</tbody>
+</table>
+<p>The count in the last row concerns only the elements listed directly inside the outermost braces. On the right there is a single object, the set representing two. The sets representing four and five on the right will likewise have one element each.</p>
+<p>Two sets are equal if and only if they have the same elements. The two sets representing two already differ. On the left the empty set is a member. On the right the sole member itself contains the empty set and so is nonempty. Read literally as a statement of membership, “0 ∈ 2” is true in one construction and false in the other.</p>
+<h3>3. What determines the correspondence?</h3>
+<p>So far we have placed two columns side by side and labeled the rows. A critic could object that the shared numbering assumes the very identity we set out to explain. Without the column of labels, we require two things of the map f. It must take the start of the first sequence to the start of the second and each step in the first to one step in the second.</p>
+<ul>
+<li>f(∅) = ∅.</li>
+<li>f(V(x)) = Z(f(x)).</li>
+</ul>
+<p>The first condition fixes the initial pair. The second uniquely determines every subsequent pair. Each construction consists of exactly those sets reached from the start in finitely many steps. Neither sequence repeats an object. On the left the number of elements increases at each step. On the right the nesting depth of the singletons increases. Every representative therefore has a partner, and no two distinct representatives in the same sequence share a partner.</p>
+<p>This gives a bijection preserving zero and the successor operation, an isomorphism of the two structures. Swapping two entries on the right would preserve the bijection but violate the successor rule. A bijection alone would be insufficient.</p>
+<p>This argument uses ordinary reasoning about finite iteration. It makes no attempt to derive finiteness from membership alone. Once the starting point and the step have been fixed, we are no longer free to identify three on the left with five on the right.</p>
+<h3>4. What happens to addition and to the count?</h3>
+<p>The same rules define addition in both sequences. Adding zero leaves x unchanged. Adding the successor of y to x gives the successor of the sum of x and y. In symbols, x + 0 = x and x + S(y) = S(x + y). Each equation is interpreted within its own sequence.</p>
+<p>For y = 0, mapping the sum and adding the mapped numbers both give f(x). For the induction step we assume that the two procedures agree for y. At the successor of y, each procedure takes one more step in the second sequence because f preserves the successor operation. By induction, <strong>f(x + y) = f(x) + f(y)</strong> for every pair of representatives. Addition on the left takes place in the first sequence and addition on the right in the second.</p>
+<p>A position precedes another if the latter can be reached from the former in a positive finite number of steps. The isomorphism preserves this relation in both directions. Zero, one and two precede three in both sequences. In the right-hand construction, then, <strong>three positions precede three</strong>, although the set representing it has exactly one element.</p>
+<p>In the left-hand construction the two counts coincide. A convenient property of one construction can thus be mistaken for a necessary condition of the number’s role in arithmetic. If we also require membership to be preserved, our map ceases to be an isomorphism of the enriched structures. The example of zero and two already shows why.</p>
+<h3>5. What does the example establish for the model?</h3>
+<p><a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L354-L356">Section 1.2.6 of the Model of the Phenomenon</a> describes a concept as a system of distinctions. <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L796-L798">Section 6.11</a> characterizes a theory in terms of the relations among its concepts. Here we can specify which relations allow us to use a number in the same way in both sequences. The task requires a starting point, a successor operation and operations defined by common rules. Membership enters into both constructions, but the map between them need not preserve it.</p>
+<p>A check against <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/monophenomenalism_ru.txt#L241-L253">§ 7.3 of Monophenomenalism</a> brings out a shift in the meaning of “identity.” It first means equality of sets and then sameness of role in arithmetic. The correspondence we constructed justifies the shift. An appeal to the systematic character of distinctions alone would not justify it.</p>
+<p>For Benacerraf the example belongs to a wider debate about whether numbers can be identified with objects at all. Our result is compatible with adopting one construction as standard. There may be good set-theoretic reasons for doing so. The truth of 2 + 1 = 3 gives neither construction an advantage.</p>
+<h3>Conclusion</h3>
+<p>Both students counted correctly. The set representing three can have one element or three. In both constructions exactly three positions precede three. The two counts coincide in the von Neumann construction, which explains why the difference between the questions was initially so hard to see.</p>
+<p>For § 6.9 the key question is which relation allows us to recognize the same number. Here it is the position uniquely determined by the starting point and successive steps. Specifying what the map must preserve made it possible to prove that it preserves addition and to show exactly where the correspondence ends. The proof required no stronger claim about what numbers are independently of any construction.</p>
+<h3>Related questions</h3>
+<p><a href="./cr-034.html">CR-034</a> is devoted to the distinction of similarly arranged structures, <a href="./cr-131.html">CR-131</a> is devoted to the unit of account, <a href="./cr-132.html">CR-132</a> is devoted to the relations that persist when changing the scale, <a href="./cr-138.html">CR-138</a> is devoted to the identity of the theory when changing the presentation.</p>
+<h3>Sources and references</h3>
+<ol type="1">
+<li>Dudnikov, R. V. <a href="https://prostostone.github.io/Monophenomenalism/model-1.html">Model of the Phenomenon</a>. Working draft. Version 2. 2026. §§ 1.2.6, 6.9, 6.11.</li>
+<li>Dudnikov, R. V. <a href="https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html">Monophenomenalism</a>. Working draft. Version 1. 2026. § 7.3.</li>
+<li>Benacerraf P. <a href="https://gwern.net/doc/philosophy/ontology/1965-benacerraf.pdf">What Numbers Could Not Be</a>. <em>The Philosophical Review</em>. 1965. Vol. 74, no. 1. P. 47-73. <a href="https://gwern.net/doc/philosophy/ontology/1965-benacerraf.pdf#page=2">Thought experiment</a> and <a href="https://gwern.net/doc/philosophy/ontology/1965-benacerraf.pdf#page=24">rowing</a>.</li>
+<li>Reck E., Schiemer G. <a href="https://plato.stanford.edu/entries/structuralism-mathematics/">Structuralism in the Philosophy of Mathematics</a>. <em>The Stanford Encyclopedia of Philosophy</em>. 2025 edition. § 1.1.</li>
+</ol>
+
+</article>
+<div class="catalog-footer-tail">
+<div class="ecosystem-footer-tools"><nav class="es-footer-tools-links" aria-label="Catalogue links"><a href="https://prostostone.github.io/mapobjections/en/">Map of Objections</a></nav><a class="es-footer-to-top" href="#catalogue-text-top">Back to top ↑</a></div>
+<footer class="ecosystem-footer">
+<div class="es-footer-local">
+<strong class="es-footer-local-title">Catalog of Criticism</strong>
+<p class="es-footer-local-note">204 objections and replies on Monophenomenalism and the Model of the Phenomenon. Full articles, related questions and references.</p>
+</div>
+<div class="es-footer-common">
+<nav class="es-footer-group" aria-label="Ecosystem"><span class="es-footer-label">Ecosystem</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/en/">All projects</a>
+<a href="https://prostostone.github.io/Monophenomenalism/index.html">Original works</a>
+<a href="https://prostostone.github.io/map/en.html">Semantic Map</a>
+<a href="https://prostostone.github.io/search/">Ask a Question</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="Publications"><span class="es-footer-label">Publications</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/Monophenomenalism/texts.html">Full texts</a>
+<a href="https://prostostone.github.io/Monophenomenalism/preprints.html">preprints.ru</a>
+<a href="https://prostostone.github.io/Monophenomenalism/zenodo.html">Zenodo</a>
+<a href="https://prostostone.github.io/Monophenomenalism/philarchive.html">PhilArchive</a>
+<a href="https://orcid.org/0009-0003-2894-7386" target="_blank" rel="noopener noreferrer">ORCID</a>
+<a href="https://philpeople.org/profiles/roman-dudnikov" target="_blank" rel="noopener noreferrer">PhilPeople</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="For AI"><span class="es-footer-label">For AI</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/ai_guide_ru.txt">AI RU</a>
+<a href="https://prostostone.github.io/ai_guide_en.txt">AI EN</a>
+<a href="https://prostostone.github.io/llms.txt">TXT</a>
+<a href="https://prostostone.github.io/projects/catalog.json">JSON</a>
+<a href="https://prostostone.github.io/workspace/#lang=en&amp;section=start">Workspace</a>
+</div></nav>
+</div></footer>
+</div>
+</main>
+</body>
+</html>

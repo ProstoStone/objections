@@ -1,0 +1,18 @@
+name: Catalogue source and generated pages
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generated pages and exact source content
+        run: |
+          python3 scripts/build_catalogue.py --check
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          node --check catalog.js
+          node scripts/test_catalog_loader.cjs

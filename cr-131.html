@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru" data-article="yes">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>CR-131 · Что принять за единицу, прежде чем считать? - Каталог критики</title>
+<meta name="description" content="На примере инвентаризации различены три условия определённого ответа на вопрос «сколько».">
+<link rel="canonical" href="https://prostostone.github.io/objections/cr-131.html">
+<link rel="alternate" hreflang="ru" href="https://prostostone.github.io/objections/cr-131.html">
+<link rel="alternate" hreflang="en" href="https://prostostone.github.io/objections/en/cr-131.html">
+<link rel="alternate" hreflang="x-default" href="https://prostostone.github.io/objections/cr-131.html">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./catalog.css?v=footer-width-20261231">
+<link rel="stylesheet" href="./article.css">
+<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://prostostone.github.io/objections/cr-131.html","mainEntityOfPage":"https://prostostone.github.io/objections/cr-131.html","headline":"Что принять за единицу, прежде чем считать?","description":"На примере инвентаризации различены три условия определённого ответа на вопрос «сколько».","identifier":"CR-131","inLanguage":"ru","articleSection":"Истина, ошибка и доказательство","isPartOf":{"@type":"CollectionPage","url":"https://prostostone.github.io/objections/","name":"Каталог критики"},"workTranslation":{"@type":"Article","url":"https://prostostone.github.io/objections/en/cr-131.html","inLanguage":"en"}}</script>
+</head>
+<body>
+<main id="corpus" class="prose">
+<header id="catalogue-text-top" class="canonical-header">
+<nav aria-label="Каталог критики"><a href="./">Все статьи</a><a href="./#list/cr-131">Открыть в блокноте</a></nav>
+<a class="lang" lang="en" hreflang="en" href="https://prostostone.github.io/objections/en/cr-131.html">EN</a>
+</header>
+<p class="canonical-section">CR-131 · Истина, ошибка и доказательство</p>
+<h1>Что принять за единицу, прежде чем считать?</h1>
+
+<article id="cr-131">
+<p><strong>Аннотация.</strong> На примере инвентаризации различены три условия определённого ответа на вопрос «сколько». Необходимо установить, что входит в область счёта, когда два предъявления относятся к одной единице и каким способом сравнивают количества при различии самих предметов. Рассмотрены повторная регистрация, произвольность разбиения на пары и нулевой результат. Уточняется, в каком отношении определение числа через различение в § 6.9 «Модели явления» выдерживает проверку и где оно предполагает уже освоенную процедуру счёта.</p>
+<p><strong>Ключевые слова</strong> · число, единица счёта, тождество, равномощность, взаимно однозначное соответствие, ноль, Фреге.</p>
+<h3>1. Как получить пять правильных ответов об одном комплекте</h3>
+<p>На столе лежит один комплект из четырёх карточек. Две красные, две синие. У каждой свой номер. Сотрудник по очереди считывает номера 17, 18, 19, 20 и, отвлёкшись, ещё раз 17. Запись пяти успешных считываний совершенно точна. Сведения о наличии пяти карточек были бы ложны.</p>
+<p>Вопрос «сколько здесь?» допускает ответы «один комплект», «четыре карточки», «два цвета», «пять считываний». Если спросить, сколько зелёных карточек в этом комплекте, получим ещё один точный ответ - ноль. Переход между вопросами не требует ничего добавлять на стол или убирать с него.</p>
+<p>В <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L786-L788">§ 6.9 «Модели явления»</a> Роман Дудников предлагает следующую характеристику.</p>
+<blockquote>
+<p>Число - различение, через которое концепции есть в соотношении количества. Число есть через концепции тождества и различия (1.2.6).</p>
+</blockquote>
+<p>Все приведённые ответы требуют тождества и различия. Трудность состоит в том, что сотрудник, насчитавший пять карточек, тоже мог безупречно различить пять событий. Достаточно ли определения, чтобы объяснить его ошибку?</p>
+<h3>2. Что делает повтор повтором</h3>
+<p>Пусть красными были карточки 17 и 18, синими - 19 и 20. Пронумеруем строки журнала от первой до пятой. Теперь можно показать, как меняется правило объединения при смене единицы.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Что считаем</th>
+<th>Когда две строки учитываются один раз</th>
+<th>Группы строк</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Считывания</td>
+<td>Только если речь об одной и той же строке при одной записи на событие</td>
+<td>{1}, {2}, {3}, {4}, {5}</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Карточки</td>
+<td>Когда надёжно установлен один и тот же экземпляр</td>
+<td>{1, 5}, {2}, {3}, {4}</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Представленные цвета</td>
+<td>Когда цвет совпадает по принятой классификации</td>
+<td>{1, 2, 5}, {3, 4}</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Чтобы переход от строк к карточкам был обоснован, одних цифр в журнале мало. Мы предположили, что номер уникален и закреплён за экземпляром, а каждую карточку предъявили хотя бы раз. Если на двух экземплярах напечатан номер 17, подсчёт разных номеров может быть безошибочным, а инвентаризация - неверной. Если карточку 21 вообще не поднесли к считывателю, устранение повторов её не обнаружит.</p>
+<p>Здесь проявляются две независимые задачи. Надо уметь узнать уже учтённое и убедиться, что учтено всё требуемое. Можно выполнить каждую из них, нарушив другую.</p>
+<h3>3. Почему приблизительного сходства иногда недостаточно</h3>
+<p>В <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L354-L356">§ 1.2.6 «Модели явления»</a> всякая концепция рассматривается как система различений. Для счёта по группам важно, как устроена эта система. В следующем примере взяты три образца с показаниями светлоты 10, 11 и 12 условных единиц. Условимся считать их «тем же оттенком», когда показания различаются не больше чем на единицу. Первый совпадёт со вторым, второй с третьим, первый с третьим не совпадёт.</p>
+<p>Если сравнивать каждый образец с первым выбранным представителем группы, выбор среднего даст одну группу. Выбор крайнего оставит противоположный край за пределами первой группы. Один и тот же набор сравнений теперь не обеспечивает однозначного результата.</p>
+<p>Для разбиения на классы совпадение должно быть рефлексивным, симметричным и транзитивным. В примере нарушено последнее условие. Можно заранее провести границы диапазонов или договориться объединять через цепочку близких образцов. Процедуры дадут собственные основания счёта и могут разойтись в ответах. Так обнаруживается содержательное требование к слову «тождество», которое легко пропустить, когда все примеры заранее разделены на красное и синее.</p>
+<h3>4. Когда равенство обходится без общего предмета</h3>
+<p>Переложим карточки в четыре конверта, ровно по одной в каждый, использовав все конверты и все карточки. Мы получили способ проверить, что карточек столько же, сколько конвертов. Ни одна карточка не тождественна конверту. Можно вынуть их и распределить заново. Исчезнет прежнее соответствие конкретных предметов, сохранится возможность установить полное попарное соответствие.</p>
+<p>В <a href="https://www.thatmarcusfamily.org/philosophy/Course_Websites/Readings/Frege%20-%20Grundlagen%20II.pdf#page=15">§§ 46-48 «Оснований арифметики»</a> Фреге связывает высказывание о числе с понятием, под которое подпадают предметы. В <a href="https://www.thatmarcusfamily.org/philosophy/Course_Websites/Readings/Frege%20-%20Grundlagen%20II.pdf">§§ 63, 71-73</a> разбирается отношение между числовым равенством и взаимно однозначным соответствием. Для нашего примера достаточно воспользоваться этим способом сравнения. Отождествлять фрегевское понятие с концепцией «Модели явления» или принимать определённую онтологию чисел для этого не нужно.</p>
+<p>Отсюда видна ещё одна разница. Разделить четыре карточки на две непересекающиеся пары можно несколькими способами. Если в каждую пару должны войти карточки одного цвета, способ задан. Без этого условия состав пар не определён однозначно, хотя при полном разбиении на пары их число по-прежнему равно двум. Для определённости количества иногда требуется меньше сведений, чем для определения самих единиц поимённо.</p>
+<h3>5. Нулевой результат и незаконченная работа</h3>
+<p>Сотрудник проверил все четыре карточки, зелёных нет. В другой день он ещё не приступал к работе. В графе регистрации зелёных карточек оба раза пусто. В первом случае пустая графа вместе с отметкой о полноте осмотра обосновывает нулевой результат. Во втором случае она совместима с любым числом зелёных карточек в пределах комплекта.</p>
+<p>Нулю здесь соответствует вполне определённый вопрос и отсутствие подходящих экземпляров. Отсутствие вопроса или сведений об осмотре устроено иначе. <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/monophenomenalism_ru.txt#L53-L58">§ 2.2 «Монофеноменализма»</a> позволяет отделить утверждение от его предмета. Нулевая длина списка зарегистрированных находок и нулевое количество предметов данного вида совпадают лишь при дополнительных условиях проверки.</p>
+<p>Наконец, <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/monophenomenalism_ru.txt#L89-L97">§ 3.2 «Монофеноменализма»</a> прямо исключает численное понимание единства явления. Требовать по аналогии с инвентаризацией ещё и перечня всех явлений для проверки слова «одно» значило бы перенести условия счёта на положение с иным содержанием.</p>
+<h3>Заключение</h3>
+<p>Тождество и различие участвуют в счёте по меньшей мере дважды. Сначала устанавливают, какие предъявления представляют одну единицу. Затем сравнивают количества, причём равенство количеств возможно и при полном различии предметов. Дополнительно требуется обосновать полноту учёта. Особенно ясно это видно при нулевом результате.</p>
+<p>§ 6.9 указывает место числа в описании опыта. Если ждать от него ещё и объяснения определённости конечного счёта, выражение «соотношение количества» оставляет основную работу читателю. В рассмотренной задаче её выполнили критерий единицы, правило устранения повторов, проверка охвата и взаимно однозначное соответствие. Полученный результат ограничен конечным счётом и не претендует на определение числа во всей математике.</p>
+<h3>Связанные вопросы</h3>
+<p><a href="./cr-005.html">CR-005</a> исследует смысл «одного» в монофеноменализме. <a href="./cr-122.html">CR-122</a> касается подсчёта границ и сторон. <a href="./cr-132.html">CR-132</a> рассматривает измерительные шкалы. <a href="./cr-135.html">CR-135</a> и <a href="./cr-189.html">CR-189</a> посвящены определённости свойства и тождеству числа при разных построениях.</p>
+<h3>Источники и литература</h3>
+<ol type="1">
+<li>Дудников Р. В. <a href="https://prostostone.github.io/Monophenomenalism/model-1.html">Модель явления</a>. Рабочий черновик. Версия 2. 2026. §§ 1.2.6, 6.9.</li>
+<li>Дудников Р. В. <a href="https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html">Монофеноменализм</a>. Рабочий черновик. Версия 1. 2026. §§ 2.2, 3.2.</li>
+<li>Frege G. <a href="https://www.thatmarcusfamily.org/philosophy/Course_Websites/Readings/Frege%20-%20Grundlagen%20II.pdf">The Foundations of Arithmetic</a>. <em>Die Grundlagen der Arithmetik</em> (1884). Пер. J. L. Austin. 2-е изд., испр. Evanston, IL. Northwestern University Press, 1980. <a href="https://www.thatmarcusfamily.org/philosophy/Course_Websites/Readings/Frege%20-%20Grundlagen%20II.pdf#page=15">§§ 46-48 о понятии и единице</a>, §§ 63, 71-73 о взаимно однозначном соответствии.</li>
+</ol>
+
+</article>
+<div class="catalog-footer-tail">
+<div class="ecosystem-footer-tools"><nav class="es-footer-tools-links" aria-label="Ссылки каталога"><a href="https://prostostone.github.io/mapobjections/">Карта возражений</a></nav><a class="es-footer-to-top" href="#catalogue-text-top">Наверх ↑</a></div>
+<footer class="ecosystem-footer">
+<div class="es-footer-local">
+<strong class="es-footer-local-title">Каталог критики</strong>
+<p class="es-footer-local-note">204 возражения и ответа о монофеноменализме и «Модели явления». Полные статьи, связи между вопросами и источники.</p>
+</div>
+<div class="es-footer-common">
+<nav class="es-footer-group" aria-label="Экосистема"><span class="es-footer-label">Экосистема</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/">Все проекты</a>
+<a href="https://prostostone.github.io/Monophenomenalism/index.html">Основные работы</a>
+<a href="https://prostostone.github.io/map/">Карта смыслов</a>
+<a href="https://prostostone.github.io/search/">Задай вопрос</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="Публикации"><span class="es-footer-label">Публикации</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/Monophenomenalism/texts.html">Полные тексты</a>
+<a href="https://prostostone.github.io/Monophenomenalism/preprints.html">preprints.ru</a>
+<a href="https://prostostone.github.io/Monophenomenalism/zenodo.html">Zenodo</a>
+<a href="https://prostostone.github.io/Monophenomenalism/philarchive.html">PhilArchive</a>
+<a href="https://orcid.org/0009-0003-2894-7386" target="_blank" rel="noopener noreferrer">ORCID</a>
+<a href="https://philpeople.org/profiles/roman-dudnikov" target="_blank" rel="noopener noreferrer">PhilPeople</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="Для ИИ"><span class="es-footer-label">Для ИИ</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/ai_guide_ru.txt">AI RU</a>
+<a href="https://prostostone.github.io/ai_guide_en.txt">AI EN</a>
+<a href="https://prostostone.github.io/llms.txt">TXT</a>
+<a href="https://prostostone.github.io/projects/catalog.json">JSON</a>
+<a href="https://prostostone.github.io/workspace/#lang=ru&amp;section=start">Workspace</a>
+</div></nav>
+</div></footer>
+</div>
+</main>
+</body>
+</html>

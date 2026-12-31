@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru" data-article="yes">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>CR-187 · Если в описании есть противоречие, можно ли из него вывести что угодно? - Каталог критики</title>
+<meta name="description" content="Из обнаруженного противоречия часто заключают, что теория позволяет доказать что угодно.">
+<link rel="canonical" href="https://prostostone.github.io/objections/cr-187.html">
+<link rel="alternate" hreflang="ru" href="https://prostostone.github.io/objections/cr-187.html">
+<link rel="alternate" hreflang="en" href="https://prostostone.github.io/objections/en/cr-187.html">
+<link rel="alternate" hreflang="x-default" href="https://prostostone.github.io/objections/cr-187.html">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./catalog.css?v=footer-width-20261231">
+<link rel="stylesheet" href="./article.css">
+<link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://prostostone.github.io/objections/cr-187.html","mainEntityOfPage":"https://prostostone.github.io/objections/cr-187.html","headline":"Если в описании есть противоречие, можно ли из него вывести что угодно?","description":"Из обнаруженного противоречия часто заключают, что теория позволяет доказать что угодно.","identifier":"CR-187","inLanguage":"ru","articleSection":"Истина, ошибка и доказательство","isPartOf":{"@type":"CollectionPage","url":"https://prostostone.github.io/objections/","name":"Каталог критики"},"workTranslation":{"@type":"Article","url":"https://prostostone.github.io/objections/en/cr-187.html","inLanguage":"en"}}</script>
+</head>
+<body>
+<main id="corpus" class="prose">
+<header id="catalogue-text-top" class="canonical-header">
+<nav aria-label="Каталог критики"><a href="./">Все статьи</a><a href="./#list/cr-187">Открыть в блокноте</a></nav>
+<a class="lang" lang="en" hreflang="en" href="https://prostostone.github.io/objections/en/cr-187.html">EN</a>
+</header>
+<p class="canonical-section">CR-187 · Истина, ошибка и доказательство</p>
+<h1>Если в описании есть противоречие, можно ли из него вывести что угодно?</h1>
+
+<article id="cr-187">
+<p><strong>Аннотация.</strong> Из обнаруженного противоречия часто заключают, что теория позволяет доказать что угодно. Установлены условия, при которых этот диагноз верен. Для одного и того же набора посылок построен классический вывод произвольного заключения и приведена оценка, опровергающая его в логике парадокса Грэма Приста. На материале §§ 6.1 и 6.10 «Модели явления» показано, что выбор логики приобретает значение после обоснования самого обвинения в противоречии.</p>
+<p><strong>Ключевые слова</strong> · противоречие, принцип взрыва, следование, паранепротиворечивая логика, LP, диалетеизм, тривиальность.</p>
+<h3>1. Какого рода противоречие обнаружено</h3>
+<p>В описи рукописей один реставратор сообщил, что на листе 12 есть водяной знак. Второй сообщил, что знака на этом листе нет. Издатель спрашивает, позволяет ли такое расхождение заключить, что рукопись изготовлена в Венеции.</p>
+<p>Пока сохранены имена реставраторов, два сообщения вполне могут быть достоверными записями о том, кто что сказал. Уберём эту возможность разрешить затруднение. Пусть в итоговом описании редакция приняла без оговорок и <em>P</em> («На листе 12 есть водяной знак»), и <em>¬P</em>. Лист, момент проверки, участок бумаги и критерий распознавания совпадают. Через <em>Q</em> обозначим суждение о венецианском происхождении. Никаких сведений о месте изготовления в описи нет.</p>
+<p>Согласно <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L770-L774">§ 6.6 «Модели явления»</a> Романа Дудникова, в логике существенны различения тождества, различия и противоречия. Признание противоречия в итоговом описании теперь обеспечено самой постановкой задачи. Что оно даёт издателю в качестве основания для вывода?</p>
+<h3>2. Откуда в заключении взялась Венеция</h3>
+<p>В классической логике высказываний можно рассуждать так.</p>
+<ol type="1">
+<li>Принято <em>P</em>.</li>
+<li>Принято <em>¬P</em>.</li>
+<li>Из первой посылки получаем <em>P ∨ Q</em>. Для истинности включающей дизъюнкции хватило бы истинности первого члена.</li>
+<li>Из третьей строки и отрицания первого члена по разделительному силлогизму получаем <em>Q</em>.</li>
+</ol>
+<p>На месте <em>Q</em> можно было с самого начала написать «Рукопись изготовлена в Праге» или «Рукопись не изготовлена в Венеции». Ни один шаг не использует содержания добавляемой фразы. Это и есть принцип взрыва. Из посылок <em>P</em>, <em>¬P</em> следует произвольное заключение.</p>
+<p>У того же результата есть короткое семантическое объяснение. Опровергнуть классическое следование можно, предъявив оценку, при которой все посылки истинны, а заключение ложно. Для данной пары нет оценки, при которой обе посылки истинны. Поэтому искомого контрпримера не существует для любого заключения. Условие следования выполнено, хотя никаких новых свидетельств о Венеции не появилось.</p>
+<p>Издатель вправе сохранить классическую логику и отказаться от совместного принятия двух посылок. Он может проверить обе версии по отдельности. Если каждую из них можно совместить и с <em>Q</em>, и с <em>¬Q</em>, ни одна ветвь не установит происхождение рукописи. Обнаружение противоречия полезно именно как основание пересмотреть опись.</p>
+<h3>3. В какой строке останавливается другой вывод</h3>
+<p>Рассмотрим <a href="https://doi.org/10.1007/BF00258428">логику парадокса, LP</a>. Для наглядности обозначим три семантических значения буквами <em>t</em> («только истинно»), <em>f</em> («только ложно») и <em>b</em> («и истинно, и ложно»). Выделены <em>t</em> и <em>b</em>. Следование требует, чтобы при всякой оценке, дающей всем посылкам выделенные значения, заключение также получало выделенное значение.</p>
+<p>Отрицание меняет местами <em>t</em> и <em>f</em>, сохраняя <em>b</em>. Для дизъюнкции берётся большее из двух значений в порядке <em>f &lt; b &lt; t</em>. Теперь положим <em>P = b</em> и <em>Q = f</em>. Это обозначения формальной оценки. О реальном происхождении бумаги мы никаких предположений не сделали.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Строка классического вывода</th>
+<th>Значение в выбранной оценке LP</th>
+<th>Выделено</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P</td>
+<td>b</td>
+<td>Да</td>
+</tr>
+<tr class="even">
+<td>¬P</td>
+<td>b</td>
+<td>Да</td>
+</tr>
+<tr class="odd">
+<td>P ∨ Q</td>
+<td>b</td>
+<td>Да</td>
+</tr>
+<tr class="even">
+<td>Q</td>
+<td>f</td>
+<td>Нет</td>
+</tr>
+</tbody>
+</table>
+<p>Первые три строки выдержали проверку. На четвёртой нарушено сохранение выделенного значения. При <em>¬P = b</em> у самого <em>P</em> остаётся истинная составляющая. Она уже обеспечивает выделенность дизъюнкции. Оснований перенести её на <em>Q</em> нет. Это тот случай, когда привычное выражение «первый член исключён» говорит больше, чем позволяет принятое отрицание.</p>
+<p>Данная оценка представляет собой вариант <a href="https://hesperusisbosphorus.wordpress.com/wp-content/uploads/2012/03/priest-graham-paraconsistency-and-dialetheism.pdf#page=35">контрпримера Приста</a>. Она опровергает следование <em>Q</em> из двух первых строк в LP вообще, а не только удачность предложенного способа доказать <em>Q</em>. Любой корректный для этой семантики вывод обязан сохранять выделенность.</p>
+<h3>4. Что ещё изменилось вместе с правилом</h3>
+<p>В <a href="./cr-128.html">CR-128</a> проверялось исключённое третье. Здесь точка расхождения иная. Проверим <em>P ∨ ¬P</em> в LP. При <em>P = t</em> и при <em>P = f</em> получаем <em>t</em>, при <em>P = b</em> получаем <em>b</em>. Во всех трёх случаях результат выделен. Следовательно, признание этой формулы общезначимой совместимо с отказом от взрыва.</p>
+<p>Возникает и практическая цена. Если ввести условную связку <em>P → Q</em> просто как сокращение для <em>¬P ∨ Q</em>, то при той же оценке <em>P</em> и <em>P → Q</em> получат <em>b</em>, а <em>Q</em> получит <em>f</em>. Обычный переход от утверждения условия и соответствующей импликации к следствию для такой связки уже не гарантирован. Отсюда нельзя заключить, что любой паранепротиворечивой логике недоступен этот переход. Ограничение относится к данному определению связки в LP.</p>
+<p>В <a href="https://plato.stanford.edu/entries/logic-paraconsistent/">обзоре паранепротиворечивых логик</a> отдельно рассматривается диалетеизм - позиция, согласно которой некоторые противоречия истинны. Для опровержения универсальности правила взрыва достаточно предъявленной оценки. Обязательства признать одновременно наличие и отсутствие водяного знака в действительности она не налагает.</p>
+<h3>5. Как применить результат к спору о «Модели явления»</h3>
+<p>В <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L744-L748">§ 6.1 «Модели явления»</a> ограничено притязание модели на истинность. В <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L790-L794">§ 6.10</a> говорится о научной истине внутри концептуальных отношений. Критик мог бы свести эти места к паре «концепция не может быть истинной» и «некоторая концепция истинна».</p>
+<p>Чтобы получить эту пару, нужно придать ограничению из § 6.1 силу универсального запрета, а затем установить, что «претендовать на истинность» и «получать положительную оценку в принятой системе» выражают один предикат. Общим словом «концепция» обе операции не выполнены. Основания для сильного прочтения надо обсуждать, поскольку автор связывает ограничение именно с концептуальным статусом модели. Но пока область действия ограничения оспаривается, ссылаться на взрыв как на уже установленное следствие текста преждевременно.</p>
+<p><a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/model_ru.txt#L760-L768">§§ 6.4-6.5 «Модели явления»</a> связывают ошибку с нормой и отклонением, а доказательство - со структурой согласованности. В <a href="https://github.com/ProstoStone/Monophenomenalism/blob/8f4729f89b00f080437c5f30e5698983027ad0b0/monophenomenalism_ru.txt#L241-L261">§§ 7.3-7.4 «Монофеноменализма»</a> различены проверка совместимости и формальное доказательство. Эти оговорки не дают права выбрать LP за автора, чтобы защитить неудобный переход. Тот, кто предлагает такой способ защиты, обязан заново проверить и остальные выводы, для которых существенны изменённые правила.</p>
+<h3>Заключение</h3>
+<p>Из совместно принятых <em>P</em> и <em>¬P</em> в классической логике следует любое <em>Q</em>. В рассмотренной паранепротиворечивой системе такое следование опровергается одной оценкой. Обе системы различают утверждение и отрицание. Они расходятся в том, какие обязательства возникают при их одновременном принятии.</p>
+<p>Для критики «Модели явления» требуются две последовательные проверки. Сначала надо показать, что работа действительно принимает одно положение и его отрицание в одном смысле. Затем установить, как устроено используемое отношение следования. Отказ от взрыва сохраняет возможность отличать одни выводы от других, но сам по себе не исправляет противоречивую запись и не объясняет, почему её следует сохранить.</p>
+<h3>Связанные вопросы</h3>
+<p><a href="./cr-124.html">CR-124</a> касается направления исправления. <a href="./cr-125.html">CR-125</a> исследует статус несовместимых фраз. <a href="./cr-126.html">CR-126</a> и <a href="./cr-128.html">CR-128</a> разбирают следование и выбор логики. <a href="./cr-186.html">CR-186</a> показывает, как получить противоречие при самоприменении. <a href="./cr-169.html">CR-169</a> различает области, к которым относятся сообщения о встрече.</p>
+<h3>Источники и литература</h3>
+<ol type="1">
+<li>Дудников Р. В. <a href="https://prostostone.github.io/Monophenomenalism/model-1.html">Модель явления</a>. Рабочий черновик. Версия 2. 2026. §§ 6.1, 6.4-6.6, 6.10.</li>
+<li>Дудников Р. В. <a href="https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html">Монофеноменализм</a>. Рабочий черновик. Версия 1. 2026. §§ 7.3-7.4.</li>
+<li>Priest G. <a href="https://doi.org/10.1007/BF00258428">The Logic of Paradox</a>. <em>Journal of Philosophical Logic</em>. 1979. Vol. 8. P. 219-241. DOI 10.1007/BF00258428.</li>
+<li>Priest G. <a href="https://hesperusisbosphorus.wordpress.com/wp-content/uploads/2012/03/priest-graham-paraconsistency-and-dialetheism.pdf">Paraconsistency and Dialetheism</a>. <em>Handbook of the History of Logic</em>. 2007. Vol. 8. P. 129-204. <a href="https://hesperusisbosphorus.wordpress.com/wp-content/uploads/2012/03/priest-graham-paraconsistency-and-dialetheism.pdf#page=35">Контрпример в LP, с. 35 авторской рукописи</a>.</li>
+<li>Priest G., Tanaka K., Weber Z. <a href="https://plato.stanford.edu/entries/logic-paraconsistent/">Paraconsistent Logic</a>. <em>The Stanford Encyclopedia of Philosophy</em>. Редакция 2026 г. §§ 1-1.1, 2.2.</li>
+</ol>
+
+</article>
+<div class="catalog-footer-tail">
+<div class="ecosystem-footer-tools"><nav class="es-footer-tools-links" aria-label="Ссылки каталога"><a href="https://prostostone.github.io/mapobjections/">Карта возражений</a></nav><a class="es-footer-to-top" href="#catalogue-text-top">Наверх ↑</a></div>
+<footer class="ecosystem-footer">
+<div class="es-footer-local">
+<strong class="es-footer-local-title">Каталог критики</strong>
+<p class="es-footer-local-note">204 возражения и ответа о монофеноменализме и «Модели явления». Полные статьи, связи между вопросами и источники.</p>
+</div>
+<div class="es-footer-common">
+<nav class="es-footer-group" aria-label="Экосистема"><span class="es-footer-label">Экосистема</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/">Все проекты</a>
+<a href="https://prostostone.github.io/Monophenomenalism/index.html">Основные работы</a>
+<a href="https://prostostone.github.io/map/">Карта смыслов</a>
+<a href="https://prostostone.github.io/search/">Задай вопрос</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="Публикации"><span class="es-footer-label">Публикации</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/Monophenomenalism/texts.html">Полные тексты</a>
+<a href="https://prostostone.github.io/Monophenomenalism/preprints.html">preprints.ru</a>
+<a href="https://prostostone.github.io/Monophenomenalism/zenodo.html">Zenodo</a>
+<a href="https://prostostone.github.io/Monophenomenalism/philarchive.html">PhilArchive</a>
+<a href="https://orcid.org/0009-0003-2894-7386" target="_blank" rel="noopener noreferrer">ORCID</a>
+<a href="https://philpeople.org/profiles/roman-dudnikov" target="_blank" rel="noopener noreferrer">PhilPeople</a>
+</div></nav>
+<nav class="es-footer-group" aria-label="Для ИИ"><span class="es-footer-label">Для ИИ</span><div class="es-footer-links">
+<a href="https://prostostone.github.io/ai_guide_ru.txt">AI RU</a>
+<a href="https://prostostone.github.io/ai_guide_en.txt">AI EN</a>
+<a href="https://prostostone.github.io/llms.txt">TXT</a>
+<a href="https://prostostone.github.io/projects/catalog.json">JSON</a>
+<a href="https://prostostone.github.io/workspace/#lang=ru&amp;section=start">Workspace</a>
+</div></nav>
+</div></footer>
+</div>
+</main>
+</body>
+</html>
