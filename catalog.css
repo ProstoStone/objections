@@ -510,3 +510,50 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
  .rear-panel nav{column-gap:6px}
  .rear-actions button{font-size:12px}
 }
+
+
+/* Back-cover typography and placement: a quiet upper field, information below. */
+.rear-panel{
+  justify-content:flex-end;
+  gap:clamp(9px,2.2cqw,15px);
+  padding:31% 15% 10% 10%;
+  color:#24140d;
+  font:500 clamp(11px,2.65cqw,14px)/1.25 var(--sans);
+  text-shadow:none;
+}
+.rear-panel h2{
+  font-size:clamp(22px,5.4cqw,32px);
+  color:#24140d;
+  text-shadow:none;
+}
+.rear-panel h3{
+  font-size:.76em;
+  color:#24140d;
+  margin-bottom:2px;
+}
+.rear-panel nav{
+  padding-top:clamp(7px,1.7cqw,11px);
+  border-top:1px solid #24140d55;
+  gap:1px 8px;
+}
+.rear-panel a,.rear-panel button{
+  color:#24140d;
+  text-shadow:none;
+  min-height:28px;
+  padding:2px 3px;
+}
+.rear-panel a:hover,.rear-panel button:hover{color:#100802}
+.rear-actions{gap:5px}
+.rear-actions button{
+  font-size:.88em;
+  min-height:32px;
+  padding:4px 8px;
+  border:1px solid #24140d77;
+  border-radius:5px;
+  background:#24140d0c;
+}
+.rear-actions .resume{background:#24140d18}
+@media(min-width:761px) and (max-width:1000px){
+  #nameplate span{display:inline!important}
+  #nameplate{min-width:0!important}
+}
