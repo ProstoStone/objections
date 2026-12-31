@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = "https://prostostone.github.io/objections/"
@@ -23,6 +24,7 @@ DETAIL = re.compile(
     r'<details id="cr-(\d{3})" data-min="(\d+)"><summary>CR-\1 · <span>(.*?)</span></summary>'
     r'\s*<article>(.*?)</article>\s*</details>', re.S)
 LOCAL_REF = re.compile(r'href="#cr-(\d{3})"')
+ABSOLUTE_LINK = re.compile(r'<a href="(https?://[^"]+)">')
 FOOTER = '<div class="catalog-footer-tail">'
 CLOSING = '</div></body></html>'
 
@@ -159,7 +161,14 @@ def description(entry: Entry) -> str:
     return abstract[:219].rsplit(" ", 1)[0] + "…"
 
 
-def article_page(data: Corpus, entry: Entry) -> str:
+def external_link(match: re.Match[str]) -> str:
+    url = urlsplit(html.unescape(match[1]))
+    if url.scheme == "https" and url.hostname == "prostostone.github.io" and url.port in (None, 443):
+        return match[0]
+    return match[0][:-1] + ' target="_blank" rel="noopener noreferrer">'
+
+
+def article_page(data: Corpus, entry: Entry, css_digest: str, article_css_digest: str) -> str:
     lang = data.lang
     en = lang == "en"
     other = "ru" if en else "en"
@@ -180,8 +189,9 @@ def article_page(data: Corpus, entry: Entry) -> str:
             "@type": "Article", "url": canonical(other, entry.id), "inLanguage": other},
     }
     ld = json.dumps(structured, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    # The only transformation of article markup is cross-reference routing.
+    # Only cross-reference routing and external link attributes change article markup.
     article_body = LOCAL_REF.sub(lambda m: f'href="./cr-{m[1]}.html"', entry.body)
+    article_body = ABSOLUTE_LINK.sub(external_link, article_body)
     translation_note = f'<aside class="article-translation">{data.translation_note}</aside>' if data.translation_note else ""
     return f'''<!doctype html>
 <html lang="{lang}" data-article="yes">
@@ -196,8 +206,8 @@ def article_page(data: Corpus, entry: Entry) -> str:
 <link rel="alternate" hreflang="en" href="{canonical("en", entry.id)}">
 <link rel="alternate" hreflang="x-default" href="{canonical("ru", entry.id)}">
 <link rel="icon" href="{assets}icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{assets}catalog.css?v=rear-9625-1">
-<link rel="stylesheet" href="{assets}article.css">
+<link rel="stylesheet" href="{assets}catalog.css?v={css_digest}">
+<link rel="stylesheet" href="{assets}article.css?v={article_css_digest}">
 <link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -224,6 +234,7 @@ def generated(root: Path, only: set[str] | None = None) -> dict[Path, str]:
     result = {}
     js_digest = hashlib.sha256((root / "catalog.js").read_bytes()).hexdigest()[:12]
     css_digest = hashlib.sha256((root / "catalog.css").read_bytes()).hexdigest()[:12]
+    article_css_digest = hashlib.sha256((root / "article.css").read_bytes()).hexdigest()[:12]
     urls = [base(lang) for lang in LANGS]
     corpora = [extract((root / directory(lang) / "corpus.html").read_text(encoding="utf-8"), lang) for lang in LANGS]
     if [(s, [e.id for e in rows]) for s, _, rows in corpora[0].groups] != [(s, [e.id for e in rows]) for s, _, rows in corpora[1].groups]:
@@ -232,7 +243,7 @@ def generated(root: Path, only: set[str] | None = None) -> dict[Path, str]:
         result[directory(data.lang) / "index.html"] = notebook(data, js_digest, css_digest)
         for entry in data.entries:
             if only is None or entry.id in only:
-                result[directory(data.lang) / f"cr-{entry.id}.html"] = article_page(data, entry)
+                result[directory(data.lang) / f"cr-{entry.id}.html"] = article_page(data, entry, css_digest, article_css_digest)
                 urls.append(canonical(data.lang, entry.id))
     result[Path("sitemap.xml")] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{xml_escape(url)}</loc></url>\n" for url in urls

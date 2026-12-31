@@ -98,3 +98,19 @@ testCoverRoute('#cr-015',null,[false,false,1,'015','cover/cr-015','list/cr-015']
 testCoverRoute('#list/section-03',null,[false,false,2,null,'cover/section-03','list/section-03']);
 testCoverRoute('#back-cover/cr-999',null,[true,true,0,null,'back-cover','list/section-01']);
 console.log('11 cover and legacy route scenarios passed.');
+
+// Exercise the exact link decoration used in notebook article(q).
+const linkCodeStart=script.indexOf('txt.querySelectorAll(\'a[href^="https://"],a[href^="http://"]\')');
+const linkCodeEnd=script.indexOf('txt.querySelectorAll(\'a[href^="#cr-"]\')',linkCodeStart);
+assert(linkCodeStart>0&&linkCodeEnd>linkCodeStart);
+const links=[
+ {href:'https://prostostone.github.io/Monophenomenalism/model.html',target:'_blank',rel:'noopener noreferrer'},
+ {href:'https://prostostone.github.io:443/map/'},
+ {href:'https://github.com/ProstoStone/'},
+ {href:'https://prostostone.github.io.example.com/'},
+ {href:'http://prostostone.github.io/'},
+].map(a=>({...a,removeAttribute(key){delete this[key]}}));
+vm.runInNewContext(script.slice(linkCodeStart,linkCodeEnd),{URL,txt:{querySelectorAll:()=>links}});
+for(const a of links.slice(0,2)){assert.equal(a.target,undefined);assert.equal(a.rel,undefined)}
+for(const a of links.slice(2)){assert.equal(a.target,'_blank');assert.equal(a.rel,'noopener noreferrer')}
+console.log('5 notebook link target scenarios passed.');

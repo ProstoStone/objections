@@ -114,7 +114,10 @@ function article(q){
   if(el.textContent.startsWith(tr('Источники','Sources')))el.className='sources'
  });
  txt.querySelectorAll('table').forEach(t=>{const box=document.createElement('div');box.className='tableBox';box.tabIndex=0;t.before(box);box.append(t)});
- txt.querySelectorAll('a[href^="http"]').forEach(a=>{a.rel='noopener noreferrer';a.target='_blank'});
+ txt.querySelectorAll('a[href^="https://"],a[href^="http://"]').forEach(a=>{
+  if(new URL(a.href).origin==='https://prostostone.github.io'){a.removeAttribute('target');a.removeAttribute('rel')}
+  else{a.rel='noopener noreferrer';a.target='_blank'}
+ });
  txt.querySelectorAll('a[href^="#cr-"]').forEach(a=>{const id=a.hash.substring(4);a.dataset.ref=id;a.title=byId.get(id).t;a.href='#list/cr-'+id});
  return '<article aria-labelledby="title'+q.id+'"><div class="meta">'+code(q)+'<i></i>'+ic('clock',14)+'<span>'+q.minutes+tr(' мин чтения',' min read')+'</span>'+saveBtn(q)+'</div><nav class="quick" aria-label="'+tr('По статье','Article navigation')+'">'+btn('outline',tr('Содержание статьи','Article contents'),tr('Содержание','Contents'))+btn('jump/end',tr('К заключению','Go to conclusion'),tr('Заключение','Conclusion'))+btn('jump/refs',tr('К литературе','Go to references'),tr('Литература','References'))+'</nav><div class="prose">'+txt.innerHTML+'</div><div class="end">'+btn('closeArticle',tr('Свернуть статью','Collapse article'),ic('up',16)+tr('Свернуть статью','Collapse article'))+saveBtn(q)+'</div></article>'
 }

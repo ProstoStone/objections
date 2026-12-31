@@ -15,6 +15,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = []
         self.hrefs = []
+        self.links = []
         self.canonical = []
         self.alt = {}
         self.robots = []
@@ -32,6 +33,7 @@ class Page(HTMLParser):
             self.lang = attrs.get("lang")
         if tag == "a":
             self.hrefs.append(attrs.get("href"))
+            self.links.append(attrs)
         if tag == "link":
             if attrs.get("rel") == "canonical":
                 self.canonical.append(attrs.get("href"))
@@ -108,7 +110,27 @@ class CatalogueBuildTests(unittest.TestCase):
                 self.assertIn(f"./#list/cr-{entry.id}", parsed.hrefs)
                 actual = re.search(r'<article id="cr-\d{3}">\n(.*?)\n</article>', page, re.S)[1]
                 reversed_body = re.sub(r'href="\./cr-(\d{3})\.html"', r'href="#cr-\1"', actual)
+                reversed_body = reversed_body.replace(' target="_blank" rel="noopener noreferrer"', "")
                 self.assertEqual(reversed_body, entry.body)
+                actual_links = Page(actual).links
+                source_links = Page(entry.body).links
+                self.assertEqual(len(actual_links), len(source_links))
+                for link, src in zip(actual_links, source_links):
+                    href = src["href"]
+                    url = urlsplit(href)
+                    external = url.scheme in ("http", "https") and not (
+                        url.scheme == "https" and url.hostname == "prostostone.github.io" and url.port in (None, 443)
+                    )
+                    if external:
+                        self.assertEqual(link, dict(src, target="_blank", rel="noopener noreferrer"))
+                    elif href.startswith("#cr-"):
+                        self.assertEqual(link, dict(src, href="./" + href[1:] + ".html"))
+                    else:
+                        self.assertEqual(link, src)
+                for asset in ("catalog.css", "article.css"):
+                    digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
+                    self.assertEqual(re.findall(re.escape(asset) + r'\?v=([^"]+)', page), [digest])
+
                 for target in re.findall(r'href="\./cr-(\d{3})\.html"', actual):
                     self.assertIn(target, IDS)
                 schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])
