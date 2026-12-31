@@ -160,9 +160,12 @@ function unmount(animate=false,returnTo=null){
  if(animate){adjust(row,place);slide(fold,false,clear)}
  else{fold.hidden=true;fold.innerHTML=''}
 }
-const switcher=$('.topline .lang');
+const switcher=$('.topline .lang'),coverSwitcher=$('#jacket>.lang');
 function title(){
- switcher.hash=opened?'list/cr-'+opened:'list/section-'+letter(sec);
+ const target=opened?'cr-'+opened:'section-'+letter(sec);
+ switcher.hash='list/'+target;
+ const side=rear?'back-cover':'cover';
+ coverSwitcher.hash=side+(opened||sec?'/'+target:'');
  const base=tr('Каталог критики','Catalog of Criticism');
  document.title=onCover?base+tr(' - Монофеноменализм и «Модель явления»',' - Monophenomenalism and the Model of the Phenomenon'):opened?byId.get(opened).t+' - '+base:base+' · '+themes[slot(sec)]
 }
@@ -245,7 +248,6 @@ $('.board').append(back);
 function displaySide(value){
  rear=value;
  cover.classList.toggle('rear',rear);
- $('#jacket>.lang').hash=rear?'back-cover':'cover';
  back.hidden=!rear;
 }
 function finishCover(){
@@ -287,12 +289,13 @@ function showCover(closing){
 }
 function boot(){
  if(modal.open)modal.close();
- const route=location.hash.match(/^#(?:list\/)?(cr|section)-(\d+)$/);
+ // A language link on either cover carries the selected article or section.
+ const route=location.hash.match(/^#(?:(list|cover|back-cover)\/)?(cr|section)-(\d+)$/);
  const state=history.state;
- displaySide(location.hash==='#back-cover');
- onCover=!route;
- const id=route?(route[1]==='cr'&&byId.has(route[2])?route[2]:null):byId.has(state?.id)?state.id:null;
- const index=id?byId.get(id).s:route?Number(route[2])-1:state?.s;
+ displaySide(location.hash==='#back-cover'||route?.[1]==='back-cover');
+ onCover=!route||route[1]==='cover'||route[1]==='back-cover';
+ const id=route?(route[2]==='cr'&&byId.has(route[3])?route[3]:null):byId.has(state?.id)?state.id:null;
+ const index=id?byId.get(id).s:route&&route[2]==='section'?Number(route[3])-1:state?.s;
  const s=sections[index]?index:0;
  rerender(s,id,state?.y??null);savedY=state?.back??null;
  if(route&&!id&&!state)adjust($('[data-s="'+s+'"]'));

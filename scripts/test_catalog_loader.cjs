@@ -65,3 +65,36 @@ async function run(lang,opts={}){
  }
  console.log('22 loader scenarios passed (RU and EN success, queued click, inline source, invalid/failing fallback).')
 })().catch(err=>{console.error(err);process.exitCode=1});
+
+// Exercise the real title/boot routing without loading article bodies.
+const titleCode=script.slice(script.indexOf('const switcher='),script.indexOf('function snapshot()'));
+const bootCode=script.slice(script.indexOf('function boot(){'),script.indexOf('function jump('));
+function testCoverRoute(hash,state,expected){
+ const rows=new Map([['015',{s:1,t:'CR-015'}],['204',{s:2,t:'CR-204'}]]);
+ const switcher={},coverSwitcher={};
+ const context=vm.createContext({
+   location:{hash},history:{state},document:{},modal:{open:false},
+   $:s=>s==='.topline .lang'?switcher:s==='#jacket>.lang'?coverSwitcher:{},
+   byId:rows,sections:['Position','Theses','Concepts'],
+   themes:['Position','Model','Implications'],slot:s=>s,
+   tr:(ru,en)=>en,letter:s=>String(s+1).padStart(2,'0'),
+   sec:0,opened:null,rear:false,onCover:true,savedY:null,
+   displaySide:value=>{context.rear=value},
+   rerender:(s,id,y)=>{context.sec=s;context.opened=id;context.y=y},
+   adjust:()=>{},finishCover:()=>vm.runInContext('title()',context)
+ });
+ vm.runInContext(titleCode+bootCode+';boot()',context);
+ assert.deepEqual([context.onCover,context.rear,context.sec,context.opened,coverSwitcher.hash,switcher.hash],expected,hash);
+}
+testCoverRoute('#back-cover/cr-015',null,[true,true,1,'015','back-cover/cr-015','list/cr-015']);
+testCoverRoute('#back-cover/cr-204',null,[true,true,2,'204','back-cover/cr-204','list/cr-204']);
+testCoverRoute('#back-cover/section-03',null,[true,true,2,null,'back-cover/section-03','list/section-03']);
+testCoverRoute('#back-cover',null,[true,true,0,null,'back-cover','list/section-01']);
+testCoverRoute('#back-cover',{id:'015',s:1,y:28},[true,true,1,'015','back-cover/cr-015','list/cr-015']);
+testCoverRoute('#cover/cr-015',null,[true,false,1,'015','cover/cr-015','list/cr-015']);
+testCoverRoute('#cover',null,[true,false,0,null,'cover','list/section-01']);
+testCoverRoute('#list/cr-015',null,[false,false,1,'015','cover/cr-015','list/cr-015']);
+testCoverRoute('#cr-015',null,[false,false,1,'015','cover/cr-015','list/cr-015']);
+testCoverRoute('#list/section-03',null,[false,false,2,null,'cover/section-03','list/section-03']);
+testCoverRoute('#back-cover/cr-999',null,[true,true,0,null,'back-cover','list/section-01']);
+console.log('11 cover and legacy route scenarios passed.');
