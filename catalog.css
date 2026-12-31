@@ -557,3 +557,10 @@ html.js #corpus,html:not(.js) #jacket,html:not(.js) #app{display:none}
   #nameplate span{display:inline!important}
   #nameplate{min-width:0!important}
 }
+
+
+/* Rear-cover links stay clean on hover; slightly stronger text weight. */
+.rear-panel{font-weight:550}
+.rear-panel h3{font-weight:700}
+.rear-panel a,.rear-panel button{font-weight:600;text-decoration:none}
+.rear-panel a:hover,.rear-panel button:hover{text-decoration:none}
