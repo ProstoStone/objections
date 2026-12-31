@@ -409,7 +409,7 @@ document.addEventListener('keydown',e=>{
 });
 flow.addEventListener('scroll',refresh,{passive:true});
 history.scrollRestoration='manual';
-root.style.setProperty('--ratio',size/18);$('#nameplate').textContent=tr('Каталог Критики','Catalog of Criticism');
+root.style.setProperty('--ratio',size/18);$('#nameplate').innerHTML='<span>'+tr('Закрыть каталог','Close catalog')+'</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';$('#nameplate').setAttribute('aria-label',tr('Закрыть каталог','Close catalog'));$('#nameplate').title=tr('Закрыть каталог','Close catalog');
 $('#nameplate').style.setProperty('font-family','var(--sans)','important');
 $('#nameplate').style.setProperty('font-weight','700','important');
 const projectsLink=document.createElement('a');
