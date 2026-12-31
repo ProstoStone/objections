@@ -1,4 +1,5 @@
 """Regression tests for exact source preservation and static discoverability."""
+import hashlib
 import json
 import re
 import unittest
@@ -71,6 +72,13 @@ class CatalogueBuildTests(unittest.TestCase):
                 self.assertIn(f"./cr-{aid}.html", page.hrefs)
                 self.assertIn(f"cr-{aid}", page.ids)
                 self.assertIn(f"list/cr-{aid}", page.ids)
+
+    def test_notebook_asset_versions_match_current_content(self):
+        for lang in LANGS:
+            page = self.files[directory(lang) / "index.html"]
+            for asset in ("catalog.js", "catalog.css"):
+                digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
+                self.assertEqual(re.findall(re.escape(asset) + r'\?v=([^"]+)', page), [digest])
 
     def test_noindex_authoritative_sources(self):
         for lang, data in self.corpora.items():

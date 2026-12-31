@@ -123,7 +123,7 @@ def extract(source: str, lang: str) -> Corpus:
     return Corpus(lang, source, source[:a], source[b:], header[0], note, footer, tuple(parsed))
 
 
-def notebook(data: Corpus, js_digest: str) -> str:
+def notebook(data: Corpus, js_digest: str, css_digest: str) -> str:
     lang = data.lang
     prefix = data.prefix.replace(SOURCE_MARKER, "", 1).replace(
         ROBOTS, f'<link rel="canonical" href="{base(lang)}">', 1
@@ -131,6 +131,9 @@ def notebook(data: Corpus, js_digest: str) -> str:
     prefix, n = re.subn(r'(catalog\.js\?v=)[^"]+', rf'\g<1>{js_digest}', prefix, count=1)
     if n != 1:
         raise ValueError(f"{lang}: notebook JS entry not found")
+    prefix, n = re.subn(r'(catalog\.css\?v=)[^"]+', rf'\g<1>{css_digest}', prefix, count=1)
+    if n != 1:
+        raise ValueError(f"{lang}: notebook CSS entry not found")
     sections = [data.header, data.translation_note]
     for section_id, title, rows in data.groups:
         links = "\n".join(
@@ -219,13 +222,14 @@ def article_page(data: Corpus, entry: Entry) -> str:
 
 def generated(root: Path, only: set[str] | None = None) -> dict[Path, str]:
     result = {}
-    digest = hashlib.sha256((root / "catalog.js").read_bytes()).hexdigest()[:12]
+    js_digest = hashlib.sha256((root / "catalog.js").read_bytes()).hexdigest()[:12]
+    css_digest = hashlib.sha256((root / "catalog.css").read_bytes()).hexdigest()[:12]
     urls = [base(lang) for lang in LANGS]
     corpora = [extract((root / directory(lang) / "corpus.html").read_text(encoding="utf-8"), lang) for lang in LANGS]
     if [(s, [e.id for e in rows]) for s, _, rows in corpora[0].groups] != [(s, [e.id for e in rows]) for s, _, rows in corpora[1].groups]:
         raise ValueError("RU/EN article order or section membership differs")
     for data in corpora:
-        result[directory(data.lang) / "index.html"] = notebook(data, digest)
+        result[directory(data.lang) / "index.html"] = notebook(data, js_digest, css_digest)
         for entry in data.entries:
             if only is None or entry.id in only:
                 result[directory(data.lang) / f"cr-{entry.id}.html"] = article_page(data, entry)
