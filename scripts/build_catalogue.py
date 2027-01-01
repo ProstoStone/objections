@@ -136,6 +136,9 @@ def notebook(data: Corpus, js_digest: str, css_digest: str) -> str:
     prefix, n = re.subn(r'(catalog\.css\?v=)[^"]+', rf'\g<1>{css_digest}', prefix, count=1)
     if n != 1:
         raise ValueError(f"{lang}: notebook CSS entry not found")
+    assets = "../" if lang == "en" else "./"
+    prefix = re.sub(r'(<link rel="stylesheet" href="[^"]*catalog\.css\?v=[^"]+">)',
+                    lambda m: m[1] + f'\n<link rel="stylesheet" href="{assets}rear-cover.css?v=20270101">', prefix, count=1)
     sections = [data.header, data.translation_note]
     for section_id, title, rows in data.groups:
         links = "\n".join(
