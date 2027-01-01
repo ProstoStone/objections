@@ -139,6 +139,7 @@ def notebook(data: Corpus, js_digest: str, css_digest: str, rear_cover_digest: s
     assets = "../" if lang == "en" else "./"
     prefix = re.sub(r'(<link rel="stylesheet" href="[^"]*catalog\.css\?v=[^"]+">)',
                     lambda m: m[1] + f'\n<link rel="stylesheet" href="{assets}rear-cover.css?v={rear_cover_digest}">', prefix, count=1)
+    prefix = prefix.replace("</head>", '<script defer id="mf-ecosystem-analytics-loader" src="/assets/ecosystem-analytics.js"></script>\n</head>', 1)
     sections = [data.header, data.translation_note]
     for section_id, title, rows in data.groups:
         links = "\n".join(
@@ -235,6 +236,7 @@ def article_page(data: Corpus, entry: Entry, css_digest: str, article_css_digest
 <link rel="stylesheet" href="{assets}article.css?v={article_css_digest}">
 <link rel="stylesheet" href="https://prostostone.github.io/assets/ecosystem-footer.css?v=2">
 <script type="application/ld+json">{ld}</script>
+<script defer id="mf-ecosystem-analytics-loader" src="/assets/ecosystem-analytics.js"></script>
 </head>
 <body>
 <main id="corpus" class="prose">
