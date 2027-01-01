@@ -114,3 +114,16 @@ vm.runInNewContext(script.slice(linkCodeStart,linkCodeEnd),{URL,txt:{querySelect
 for(const a of links.slice(0,2)){assert.equal(a.target,undefined);assert.equal(a.rel,undefined)}
 for(const a of links.slice(2)){assert.equal(a.target,'_blank');assert.equal(a.rel,'noopener noreferrer')}
 console.log('5 notebook link target scenarios passed.');
+
+// Section shortcuts must focus the target, not reset the tab order to the article start.
+const jumpCode=script.slice(script.indexOf('function jump(to){'),script.indexOf('function panel('));
+for(const [to,selector] of [['end','.conclusion'],['refs','.sources'],['start','.abstract'],['0','#head0'],['6','#head6']]){
+ const events=[];
+ const target={focus:opts=>{assert.equal(target.tabIndex,-1);assert.equal(opts.preventScroll,true);events.push('focus')}};
+ const context={modal:{close:()=>events.push('close')},$:s=>{assert.equal(s,selector);return target},
+   clearMotion:()=>events.push('clear'),adjust:(el,offset)=>{assert.equal(el,target);assert.equal(offset,14);events.push('adjust')},
+   flow:{focus:()=>assert.fail('must not focus the flow container')},refresh:()=>events.push('refresh')};
+ vm.runInNewContext(jumpCode+';jump('+JSON.stringify(to)+')',context);
+ assert.deepEqual(events,['close','clear','adjust','focus','refresh']);
+}
+console.log('5 section focus scenarios passed.');

@@ -168,6 +168,26 @@ def external_link(match: re.Match[str]) -> str:
     return match[0][:-1] + ' target="_blank" rel="noopener noreferrer">'
 
 
+def bibliography_urls(lang: str, entry: Entry) -> list[str]:
+    """Read citation URLs from the existing bibliography only."""
+    heading = "Sources and references" if lang == "en" else "Источники и литература"
+    marker = f"<h3>{heading}</h3>"
+    if entry.body.count(marker) != 1:
+        raise ValueError(f"{lang}: missing or ambiguous bibliography: {entry.id}")
+    section = entry.body.split(marker, 1)[1].split("<h3>", 1)[0]
+    result: dict[str, None] = {}
+    for raw in re.findall(r'<a href="([^"]+)"', section):
+        href = html.unescape(raw)
+        if re.fullmatch(r"#cr-\d{3}", href):
+            href = canonical(lang, href[4:])
+        if urlsplit(href).scheme not in ("http", "https"):
+            raise ValueError(f"{lang}: unsupported bibliography URL: {href}")
+        result[href] = None
+    if not result:
+        raise ValueError(f"{lang}: missing bibliography URLs: {entry.id}")
+    return list(result)
+
+
 def article_page(data: Corpus, entry: Entry, css_digest: str, article_css_digest: str) -> str:
     lang = data.lang
     en = lang == "en"
@@ -187,6 +207,8 @@ def article_page(data: Corpus, entry: Entry, css_digest: str, article_css_digest
         "isPartOf": {"@type": "CollectionPage", "url": base(lang), "name": name},
         ("translationOfWork" if en else "workTranslation"): {
             "@type": "Article", "url": canonical(other, entry.id), "inLanguage": other},
+        "citation": [{"@type": "CreativeWork", "url": href}
+                     for href in bibliography_urls(lang, entry)],
     }
     ld = json.dumps(structured, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # Only cross-reference routing and external link attributes change article markup.

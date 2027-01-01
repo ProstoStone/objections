@@ -307,7 +307,7 @@ function boot(){
 function jump(to){
  modal.close();
  const target=$(to==='end'?'.conclusion':to==='refs'?'.sources':to==='start'?'.abstract':'#head'+to);
- if(target){clearMotion();adjust(target,14);flow.focus({preventScroll:true});refresh()}
+ if(target){clearMotion();adjust(target,14);target.tabIndex=-1;target.focus({preventScroll:true});refresh()}
 }
 function panel(key,title,html){
  popped=key;modal.className=key;

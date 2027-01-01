@@ -4,7 +4,7 @@ import json
 import re
 import unittest
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 from xml.etree import ElementTree as ET
 
 from build_catalogue import ROOT, IDS, LANGS, directory, extract, generated, canonical, base
@@ -74,6 +74,33 @@ class CatalogueBuildTests(unittest.TestCase):
                 self.assertIn(f"./cr-{aid}.html", page.hrefs)
                 self.assertIn(f"cr-{aid}", page.ids)
                 self.assertIn(f"list/cr-{aid}", page.ids)
+
+    def test_machine_relations_point_to_complete_same_language_works(self):
+        for lang in LANGS:
+            page = self.files[directory(lang) / "index.html"]
+            schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])
+            suffix = "_en" if lang == "en" else ""
+            self.assertEqual(schema["relatedLink"], [
+                "https://prostostone.github.io/mapobjections/" + ("en/" if lang == "en" else ""),
+                *[f"https://prostostone.github.io/Monophenomenalism/{stem}{suffix}.html"
+                  for stem in ("monophenomenalism", "model", "working_map")],
+            ])
+
+    def test_every_citation_is_an_exact_bibliography_link(self):
+        for lang, data in self.corpora.items():
+            heading = "Sources and references" if lang == "en" else "Источники и литература"
+            for entry in data.entries:
+                page = self.files[directory(lang) / f"cr-{entry.id}.html"]
+                schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])
+                rendered_bibliography = page.split(f"<h3>{heading}</h3>", 1)[1].split("</article>", 1)[0]
+                expected = list(dict.fromkeys(
+                    urljoin(canonical(lang, entry.id), href)
+                    for href in Page(rendered_bibliography).hrefs
+                ))
+                self.assertTrue(expected)
+                self.assertEqual(schema["citation"], [
+                    {"@type": "CreativeWork", "url": href} for href in expected
+                ])
 
     def test_notebook_asset_versions_match_current_content(self):
         for lang in LANGS:
