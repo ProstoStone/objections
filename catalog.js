@@ -423,8 +423,6 @@ $('.topline .lang').before(projectsLink);
 configureTools();
 window.addEventListener('popstate',boot);window.addEventListener('resize',refresh);
 boot();
-const ecosystemFooter=$('#corpus>.catalog-footer-tail');
-if(ecosystemFooter){ecosystemFooter.querySelector('.es-footer-to-top').setAttribute('href','#cover');cover.append(ecosystemFooter)}
 if(!shell.dataset.corpusSource)shell.remove();
 if(queuedOpen&&onCover)showCover(false);
 document.fonts.ready.then(()=>{if(opened&&savedY===null&&!history.state?.y)adjust(active());refresh()});
