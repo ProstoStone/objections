@@ -3,11 +3,13 @@ import hashlib
 import json
 import re
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urljoin
 from xml.etree import ElementTree as ET
 
-from build_catalogue import ROOT, IDS, LANGS, directory, extract, generated, canonical, base
+from build_catalogue import ROOT, IDS, LANGS, directory, extract, generated, canonical, base, versioned_rear_cover_css
 
 
 class Page(HTMLParser):
@@ -105,9 +107,29 @@ class CatalogueBuildTests(unittest.TestCase):
     def test_notebook_asset_versions_match_current_content(self):
         for lang in LANGS:
             page = self.files[directory(lang) / "index.html"]
-            for asset in ("catalog.js", "catalog.css"):
+            for asset in ("catalog.js", "catalog.css", "rear-cover.css"):
                 digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
                 self.assertEqual(re.findall(re.escape(asset) + r'\?v=([^"]+)', page), [digest])
+
+    def test_rear_cover_cache_versions_follow_css_and_image(self):
+        css = self.files[Path("rear-cover.css")]
+        image_digest = hashlib.sha256((ROOT / "rear-cover.webp").read_bytes()).hexdigest()[:12]
+        self.assertEqual(re.findall(r'rear-cover\.webp\?v=([^"]+)', css), [image_digest])
+        self.assertEqual(css, (ROOT / "rear-cover.css").read_text(encoding="utf-8"))
+        for lang in LANGS:
+            for aid in IDS:
+                self.assertNotIn("rear-cover.css", self.files[directory(lang) / f"cr-{aid}.html"])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "rear-cover.css").write_text(css, encoding="utf-8")
+            # Arbitrary bytes suffice to exercise hashing; no image rendering.
+            (root / "rear-cover.webp").write_bytes(b"replacement content")
+            refreshed = versioned_rear_cover_css(root)
+            digest = hashlib.sha256(b"replacement content").hexdigest()[:12]
+            self.assertEqual(refreshed, css.replace(f"?v={image_digest}", f"?v={digest}"))
+            self.assertNotEqual(hashlib.sha256(refreshed.encode()).digest(), hashlib.sha256(css.encode()).digest())
+            (root / "rear-cover.css").write_text(refreshed, encoding="utf-8")
+            self.assertEqual(versioned_rear_cover_css(root), refreshed)
 
     def test_noindex_authoritative_sources(self):
         for lang, data in self.corpora.items():

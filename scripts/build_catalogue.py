@@ -125,7 +125,7 @@ def extract(source: str, lang: str) -> Corpus:
     return Corpus(lang, source, source[:a], source[b:], header[0], note, footer, tuple(parsed))
 
 
-def notebook(data: Corpus, js_digest: str, css_digest: str) -> str:
+def notebook(data: Corpus, js_digest: str, css_digest: str, rear_cover_digest: str) -> str:
     lang = data.lang
     prefix = data.prefix.replace(SOURCE_MARKER, "", 1).replace(
         ROBOTS, f'<link rel="canonical" href="{base(lang)}">', 1
@@ -138,7 +138,7 @@ def notebook(data: Corpus, js_digest: str, css_digest: str) -> str:
         raise ValueError(f"{lang}: notebook CSS entry not found")
     assets = "../" if lang == "en" else "./"
     prefix = re.sub(r'(<link rel="stylesheet" href="[^"]*catalog\.css\?v=[^"]+">)',
-                    lambda m: m[1] + f'\n<link rel="stylesheet" href="{assets}rear-cover.css?v=20270101">', prefix, count=1)
+                    lambda m: m[1] + f'\n<link rel="stylesheet" href="{assets}rear-cover.css?v={rear_cover_digest}">', prefix, count=1)
     sections = [data.header, data.translation_note]
     for section_id, title, rows in data.groups:
         links = "\n".join(
@@ -255,8 +255,21 @@ def article_page(data: Corpus, entry: Entry, css_digest: str, article_css_digest
 '''
 
 
+def versioned_rear_cover_css(root: Path) -> str:
+    """Keep the editable cover CSS and refresh only the image cache key."""
+    image_digest = hashlib.sha256((root / "rear-cover.webp").read_bytes()).hexdigest()[:12]
+    css = (root / "rear-cover.css").read_text(encoding="utf-8")
+    css, count = re.subn(r'url\("rear-cover\.webp(?:\?v=[^"]*)?"\)',
+                         f'url("rear-cover.webp?v={image_digest}")', css)
+    if count != 1:
+        raise ValueError("expected one rear cover image URL")
+    return css
+
+
 def generated(root: Path, only: set[str] | None = None) -> dict[Path, str]:
-    result = {}
+    rear_cover_css = versioned_rear_cover_css(root)
+    rear_cover_digest = hashlib.sha256(rear_cover_css.encode("utf-8")).hexdigest()[:12]
+    result = {Path("rear-cover.css"): rear_cover_css}
     js_digest = hashlib.sha256((root / "catalog.js").read_bytes()).hexdigest()[:12]
     css_digest = hashlib.sha256((root / "catalog.css").read_bytes()).hexdigest()[:12]
     article_css_digest = hashlib.sha256((root / "article.css").read_bytes()).hexdigest()[:12]
@@ -265,7 +278,7 @@ def generated(root: Path, only: set[str] | None = None) -> dict[Path, str]:
     if [(s, [e.id for e in rows]) for s, _, rows in corpora[0].groups] != [(s, [e.id for e in rows]) for s, _, rows in corpora[1].groups]:
         raise ValueError("RU/EN article order or section membership differs")
     for data in corpora:
-        result[directory(data.lang) / "index.html"] = notebook(data, js_digest, css_digest)
+        result[directory(data.lang) / "index.html"] = notebook(data, js_digest, css_digest, rear_cover_digest)
         for entry in data.entries:
             if only is None or entry.id in only:
                 result[directory(data.lang) / f"cr-{entry.id}.html"] = article_page(data, entry, css_digest, article_css_digest)
